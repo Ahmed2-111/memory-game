@@ -1,4 +1,4 @@
-# Programmierprojekt: <Themenname>
+# Programmierprojekt: <Themenname oder Fancy-Projekttitel>
 
 * Teammitglieder:
 	1. <Name1>
@@ -8,7 +8,9 @@
 * Team: <Teamnummer>
 * Semester: 
 
-Hier eine Kurzbeschreibung Ihres Projektes in 2-3 Sätzen
+Hier eine Kurzbeschreibung Ihres Projektes in 2-3 Sätzen. Ihr Logo oder Bild des Projektes müssen Sie ändern indem Sie die Datei ``img/teaser.png`` austauschen.
+
+![](img/teaser.png)
 
 ## Installationshinweise
 
@@ -18,7 +20,7 @@ Hier Anweisungen hinterlegen die fuer eine Installation notwendig sind. Diese mu
 
 Wie verwendet man diese Software? Welches Programm muss man starten?
 
-## Links, Hinweise etc.
+## Links, Hinweise etc. (bitte in der finalen Dokumentation löschen)
 
 1. Markdown Syntax: https://docs.gitlab.com/ee/user/markdown.html
 2. Git fuer Windows: https://git-scm.com/download/win
