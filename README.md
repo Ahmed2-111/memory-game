@@ -10,7 +10,7 @@
 
 Hier eine Kurzbeschreibung Ihres Projektes in 2-3 Sätzen. Ihr Logo oder Bild des Projektes müssen Sie ändern indem Sie die Datei ``img/teaser.png`` austauschen.
 
-![](img/teaser.png)
+<img src="img/teaser.png" alt="Projektlogo" width="512">
 
 ## Installationshinweise
 
