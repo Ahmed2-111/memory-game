@@ -1,27 +1,27 @@
 # Programmierprojekt: <Themenname oder Fancy-Projekttitel>
 
-* Teammitglieder:
+* Team Members:
 	1. <Name1>
 	2. <Name2>
 	3. <Name3>
 	4. <Name4>
-* Team: <Teamnummer>
+* Team: <Team Number>
 * Semester: 
 
-Hier eine Kurzbeschreibung Ihres Projektes in 2-3 Sätzen. Ihr Logo oder Bild des Projektes müssen Sie ändern indem Sie die Datei ``img/teaser.png`` austauschen.
+Here is a short description of your project in 2-3 sentences. You need to replace your logo or project image by swapping the file ``img/teaser.png``.
 
-<img src="img/teaser.png" alt="Projektlogo" width="512">
+<img src="img/teaser.png" alt="Project Logo" width="512">
 
-## Installationshinweise
+## Installation Instructions
 
-Hier Anweisungen hinterlegen die fuer eine Installation notwendig sind. Diese muessen 100% vollstaendig sein
+Provide instructions necessary for installation here. These must be 100% complete.
 
-## Verwendung der Software
+## Software Usage
 
-Wie verwendet man diese Software? Welches Programm muss man starten?
+How do you use this software? Which program needs to be started?
 
-## Links, Hinweise etc. (bitte in der finalen Dokumentation löschen)
+## Links, Notes, etc. (please delete in the final documentation)
 
 1. Markdown Syntax: https://docs.gitlab.com/ee/user/markdown.html
-2. Git fuer Windows: https://git-scm.com/download/win
-3. Nutzen Sie zur Organisation von Teamaufgaben das Kanban-Board unter Issues/Boards im gitlab!
+2. Git for Windows: https://git-scm.com/download/win
+3. Use the Kanban board under Issues/Boards in GitLab to organize team tasks!

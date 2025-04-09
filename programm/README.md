@@ -1,1 +1,1 @@
-In diesem Verzeichnis sollen Sie Ihr Visual-Studio Projekt verwalten.
+Place your Visual Studio project here!
