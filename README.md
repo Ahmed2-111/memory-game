@@ -10,7 +10,7 @@
 
 Here is a short description of your project in 2-3 sentences. You need to replace your logo or project image by swapping the file ``img/teaser.png``.
 
-<img src="img/teaser.png" alt="Project Logo" width="512">
+<img src="img/teaser.png" alt="Project Logo" width="408">
 
 ## Installation Instructions
 
