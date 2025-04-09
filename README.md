@@ -5,7 +5,7 @@
 	2. <Name2>
 	3. <Name3>
 	4. <Name4>
-* Team: <Team Number>
+* Team: <Team Name>
 * Semester: 
 
 Here is a short description of your project in 2-3 sentences. You need to replace your logo or project image by swapping the file ``img/teaser.png``.
