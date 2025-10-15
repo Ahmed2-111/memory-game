@@ -1,6 +1,6 @@
 # Programmierprojekt: <Themenname oder Fancy-Projekttitel>
 
-* Team Members:
+* Teammitglieder:
 	1. <Name1>
 	2. <Name2>
 	3. <Name3>
@@ -8,20 +8,27 @@
 * Team: <Team Name>
 * Semester: 
 
-Here is a short description of your project in 2-3 sentences. You need to replace your logo or project image by swapping the file ``img/teaser.png``.
+An dieser Stelle fügen Sie bitte eine kurze Beschreibung Ihres Projektes ein (2-3 Sätze). Außerdem sollten Sie das Logo ändern, in dem Sie die Datei ``img/teaser.png`` austauschen.
 
 <img src="img/teaser.png" alt="Project Logo" width="408">
 
-## Installation Instructions
+## Übersicht
 
-Provide instructions necessary for installation here. These must be 100% complete.
+- ``concept/`` - Pflichtenheft/Spezifikation des Projektes
+- ``program/`` - Visual Studio Projekt
+- ``.gitignore`` - bereits erstelltes Git-Ignore (muss evtl. aktualisiert werden)
 
-## Software Usage
+## Installationsanweisungen
 
-How do you use this software? Which program needs to be started?
+Wie installiert man die Software? Was benötigt man? 
 
-## Links, Notes, etc. (please delete in the final documentation)
+## Erste Schritte
 
-1. Markdown Syntax: https://docs.gitlab.com/ee/user/markdown.html
-2. Git for Windows: https://git-scm.com/download/win
-3. Use the Kanban board under Issues/Boards in GitLab to organize team tasks!
+Wie verwendet man das Programm? Hier genügt eine Beschreibung der ersten Schritte.
+
+## Links & Hinweise
+
+1. Markdown Syntax im Gitlab: https://docs.gitlab.com/ee/user/markdown.html (das HTW Gitlab unterstützt nicht alles)
+2. Git für Windows: https://git-scm.com/download/win
+3. PlantUML: https://plantuml.com/ (falls Sie nicht gerne klicken und Diagramme auch gern im Git verwalten)
+4. Gitlab bietet auch eine Kanban-Funktionalität (siehe Boards & Issues) - nutzen Sie dies für Ihr Projektmanagement

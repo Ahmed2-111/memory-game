@@ -118,12 +118,7 @@ Das Klassendiagramm ist „ernst gemeint“ und stellt eine fundamentale Vorarbe
 - Arbeiten Sie gemeinsam am Diagramm – es ist zentrale Vorarbeit für die späteren Phasen.  
 - Gute Planung spart später viel Zeit.  
 - Nutzen Sie sinnvolle Entwurfsmuster (siehe Vorlesung Programmierung 2).
-- Für die Diagrammerstellung können Sie auch gern PlantUML nutzen.
-
-```plantuml
-Bob -> Alice : hello
-Alice -> Bob : hi
-```
+- Für die Diagrammerstellung können Sie auch gern PlantUML nutzen (direkte Einbindung beim HTW gitlab leider noch nicht möglich).
 
 ### 3.3 Externe Schnittstellen
 

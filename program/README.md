@@ -1,1 +1,1 @@
-Place your Visual Studio project here!
+Verzeichnis für Ihr Visual Studio Projekt.

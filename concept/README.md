@@ -1,4 +1,4 @@
-## Specification folder
+## Verzeichnis für die Spezifikation
 
-This directory should contain the whole specification document. Please use the Markdown template provided (``Specification.md``) and add also all images that you link in the document to this directory.
-The specification document should be in German.
+Dieses Verzeichnis muss die Spezifikation (Pflichtenheft) Ihres Softwareprojektes enthalten.
+Nutzen Sie das Markdown-Template ``Specification.md`` und füge Sie auch alle notwendigen Bilder hinzu.
