@@ -1,11 +1,11 @@
-# <<Projektname>>
+# Projektname
 
 ## Technische Spezifikation im Programmierprojekt
 
-**Mitarbeiter:**
-- <<Mitarbeiter 1>>
-- <<Mitarbeiter 2>>
-- <<Mitarbeiter 3>>
+**MitarbeiterInnen:**
+- <<MitarbeiterIn 1>>
+- <<MitarbeiterIn 2>>
+- <<MitarbeiterIn 3>>
 
 ## Inhaltsverzeichnis
 
@@ -31,6 +31,7 @@
 > In Einzelfällen können Sie sehr komplexe Darstellungen als separate Dateien im Verzeichnis ablegen.
 
 ## 1. Visionen und Ziele
+<a name="visionen-und-ziele"></a>
 
 Beschreiben Sie die Visionen und Ziele für das Programmierprojekt.  
 Stellen Sie dabei die wichtigsten Punkte im Kontext des Systems dar und beschreiben Sie aus Anbietersicht den Nutzen, der mit dem zu realisierenden System erzielt werden soll.  
@@ -43,8 +44,10 @@ Stellen Sie dabei die wichtigsten Punkte im Kontext des Systems dar und beschrei
 Hier zeigt der Anbieter, dass er das Problem des Auftraggebers verstanden hat und die wesentlichen Punkte auch in der richtigen Priorisierung erfasst hat.
 
 ## 2. Anforderungsanalyse
+<a name="anforderungsanalyse"></a>
 
 ### 2.1 Funktionale Anforderungen / Use-Cases
+<a name="funktionale-anforderungen--use-cases"></a>
 
 Beschreiben Sie die wesentlichen funktionalen Anforderungen bzw. Use-Cases Ihres Systems. In diesem Abschnitt dreht sich alles um Anforderungen aus
 Nutzersicht. Eine Definition von internen Abläufen ist hier nicht sinnvoll.
@@ -65,6 +68,7 @@ Beispiel:
 - C ist zuständig für Frontend
 
 ### 2.2 Nicht-funktionale Anforderungen
+<a name="nicht-funktionale-anforderungen">
 
 Führen Sie alle nicht-funktionalen Anforderungen Ihres Systems auf.  
 Beispiele: Betriebssystem, Antwortzeiten, Performancegrenzen.
@@ -83,6 +87,7 @@ Beispiele: Betriebssystem, Antwortzeiten, Performancegrenzen.
 - Der Prozess soll in 1 Minute abschließbar sein, darüber hinaus werden keine Bemühungen unternommen, die Geschwindigkeit zu verbessern.
 
 ### 2.3 Risiken
+<a name="risiken">
 
 Beschreiben Sie mögliche Risiken für die erfolgreiche Umsetzung Ihres Projekts!  
 Welche Maßnahmen können Sie ergreifen, um die Risiken zu reduzieren?  
@@ -98,6 +103,7 @@ Stellen Sie dies in einer Tabelle dar.
 
 
 ### 2.4 GUI
+<a name="gui">
 
 Erstellen Sie ein Mockup Ihrer GUI.  
 Zeichnen Sie die wichtigen Oberflächen und beschreiben Sie deren Funktion.
@@ -109,8 +115,10 @@ Zeichnen Sie die wichtigen Oberflächen und beschreiben Sie deren Funktion.
 - Vermeiden Sie, dass ein Teammitglied nur GUI „malt“ ohne zu programmieren.
 
 ## 3. Realisierung
+<a name="realisierung">
 
 ### 3.1 Komponenten
+<a name="komponenten">
 
 Legen Sie die zu erstellenden Komponenten fest und ordnen Sie sie den Teammitgliedern zu.  
 Erstellen Sie ggf. ein Komponentendiagramm und zeigen Sie Abhängigkeiten auf.  
@@ -118,6 +126,7 @@ Falls Sie externe Tools oder Bibliotheken verwenden, fügen Sie Zitate und Begr�
 
 
 ### 3.2 Interne Schnittstellen / Klassendiagramm
+<a name="interne-schnittstellen--klassendiagramm">
 
 Erstellen Sie ein Klassendiagramm, um die Schnittstellen zu spezifizieren. 
 Überlegen Sie, welche Funktionen von welcher Klasse bereitgestellt werden müssen.  
@@ -131,6 +140,7 @@ Das Klassendiagramm ist „ernst gemeint“ und stellt eine fundamentale Vorarbe
 - Nutzen Sie sinnvolle Entwurfsmuster (siehe Vorlesung Programmierung 2).
 
 ### 3.3 Externe Schnittstellen
+<a name="externe-schnittstellen">
 
 Beschreiben Sie alle externen Schnittstellen Ihres Systems in einer Tabelle:
 
@@ -140,6 +150,7 @@ Beschreiben Sie alle externen Schnittstellen Ihres Systems in einer Tabelle:
 | Beispiel: API-Anbindung | Serveranwendung | HTTP-Zugriff | NetworkController |
 
 ## 4. Entwicklungs- und Teststrategie
+<a name="entwicklungs--und-teststrategie">
 
 Definieren Sie Ihre Entwicklungs- und Teststrategie für Phase 2.  
 
@@ -154,6 +165,7 @@ Definieren Sie Ihre Entwicklungs- und Teststrategie für Phase 2.
 ✅ `Branch_DB_init`, `Branch_Login_Button`, `Branch_User_Profile`
 
 ## 5. Kooperationen, Zeitschiene und Verwertungsplan
+<a name="kooperationen-zeitschiene-und-verwertungsplan">
 
 - Arbeiten Sie mit anderen Teams oder Studiengängen zusammen?  
 - Erstellen Sie einen Meilensteinplan (welche Funktion bis wann, durch wen?).  
