@@ -59,8 +59,7 @@ Erstellen Sie ein Use-Case-Diagramm sowie eine Tabelle mit einer Beschreibung de
 - Legen Sie fest, welches Teammitglied für welchen Use Case verantwortlich ist.  
 - Nummerieren Sie alle Anforderungen (damit Sie sich in Abschnitt 4 darauf beziehen können).
 
-**Empfohlene Aufgabenverteilung:**  
-Nicht nach Architekturkomponente, sondern nach Funktionalität/Use Case.
+**Empfohlene Aufgabenverteilung:** Nicht nach Architekturkomponente, sondern nach Funktionalität/Use Case.
 
 Beispiel:
 - A implementiert „Bild Erkennen“ inkl. Frontend/KI  
@@ -179,6 +178,7 @@ Definieren Sie Ihre Entwicklungs- und Teststrategie für Phase 2.
 ✅ Passen GUI und Komponenten zusammen?  
 ✅ Rechtschreibung und konsistente Namen geprüft?
 
+> [!CAUTION]
 > Ihre Spezifikation ist eine ernsthafte Planung — behandeln Sie sie so!  
 > Änderungen während der Entwicklung sind normal, aber Ihre Spec dient als verbindliche Grundlage.
 
