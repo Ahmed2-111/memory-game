@@ -22,6 +22,8 @@
 4. [Entwicklungs- und Teststrategie](#entwicklungs--und-teststrategie)  
 5. [Kooperationen, Zeitschiene und Verwertungsplan](#kooperationen-zeitschiene-und-verwertungsplan)
 
+[TOC]
+
 > **Anmerkung:**  
 > Mit der hier vorgegebenen Gliederung haben Sie einen ausführlichen Rahmen zur Planung Ihres Projektes.  
 > Entfernen Sie bei der Bearbeitung des Dokumentes allen Fülltext und Kommentare.  
@@ -178,7 +180,7 @@ Definieren Sie Ihre Entwicklungs- und Teststrategie für Phase 2.
 ✅ Passen GUI und Komponenten zusammen?  
 ✅ Rechtschreibung und konsistente Namen geprüft?
 
-> [!CAUTION]
+> [!important]
 > Ihre Spezifikation ist eine ernsthafte Planung — behandeln Sie sie so!  
 > Änderungen während der Entwicklung sind normal, aber Ihre Spec dient als verbindliche Grundlage.
 
