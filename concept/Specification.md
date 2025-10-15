@@ -118,6 +118,12 @@ Das Klassendiagramm ist „ernst gemeint“ und stellt eine fundamentale Vorarbe
 - Arbeiten Sie gemeinsam am Diagramm – es ist zentrale Vorarbeit für die späteren Phasen.  
 - Gute Planung spart später viel Zeit.  
 - Nutzen Sie sinnvolle Entwurfsmuster (siehe Vorlesung Programmierung 2).
+- Für die Diagrammerstellung können Sie auch gern PlantUML nutzen.
+
+```plantuml
+Bob -> Alice : hello
+Alice -> Bob : hi
+```
 
 ### 3.3 Externe Schnittstellen
 
@@ -156,7 +162,6 @@ Definieren Sie Ihre Entwicklungs- und Teststrategie für Phase 2.
 ✅ Passen GUI und Komponenten zusammen?  
 ✅ Rechtschreibung und konsistente Namen geprüft?
 
-> [!important]
 > Ihre Spezifikation ist eine ernsthafte Planung — behandeln Sie sie so!  
 > Änderungen während der Entwicklung sind normal, aber Ihre Spec dient als verbindliche Grundlage.
 
