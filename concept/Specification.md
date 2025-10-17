@@ -3,9 +3,9 @@
 ## Technische Spezifikation im Programmierprojekt
 
 **MitarbeiterInnen:**
-- <<MitarbeiterIn 1>>
-- <<MitarbeiterIn 2>>
-- <<MitarbeiterIn 3>>
+- <<El-Rabah, Ali>>
+- <<Al-Qah, Amgad>>
+- <<Al-Swaidi, Ahmed>>
 
 ## Inhaltsverzeichnis
 
