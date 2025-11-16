@@ -1,6 +1,6 @@
-namespace MemoryGame
+namespace Memory_Spiel
 {
-    public class GameSettings
+    public class GameSettings 
     {
         public string Difficulty { get; set; }
         public string Theme { get; set; }
