@@ -1,1 +1,0 @@
-Verzeichnis für Ihr Visual Studio Projekt.
