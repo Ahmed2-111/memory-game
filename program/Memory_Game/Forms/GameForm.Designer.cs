@@ -1,16 +1,20 @@
-﻿namespace Memory_game.Forms
+﻿using System.Drawing;
+using System.Windows.Forms;
+
+namespace Memory_game.Forms
 {
     partial class GameForm
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        private Panel pnlTop;
+        private Label lblMode;
+        private Label lblUser;
+        private Label lblTimer;
+        private Label lblMoves;
+        private Button btnBack;
+        private FlowLayoutPanel flpCards;
+
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,20 +24,117 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "Form1";
-        }
+            pnlTop = new Panel();
+            btnBack = new Button();
+            lblMoves = new Label();
+            lblTimer = new Label();
+            lblUser = new Label();
+            lblMode = new Label();
+            flpCards = new FlowLayoutPanel();
+            pnlTop.SuspendLayout();
+            SuspendLayout();
 
-        #endregion
+            // pnlTop
+
+            pnlTop.BackColor = Color.FromArgb(35, 35, 35);
+            pnlTop.Controls.Add(btnBack);
+            pnlTop.Controls.Add(lblMoves);
+            pnlTop.Controls.Add(lblTimer);
+            pnlTop.Controls.Add(lblUser);
+            pnlTop.Controls.Add(lblMode);
+            pnlTop.Dock = DockStyle.Top;
+            pnlTop.Location = new Point(0, 0);
+            pnlTop.Name = "pnlTop";
+            pnlTop.Size = new Size(1029, 93);
+            pnlTop.TabIndex = 0;
+
+            // btnBack
+
+            btnBack.BackColor = Color.FromArgb(60, 60, 60);
+            btnBack.FlatAppearance.BorderSize = 0;
+            btnBack.FlatStyle = FlatStyle.Flat;
+            btnBack.Font = new Font("Segoe UI", 10F);
+            btnBack.ForeColor = Color.White;
+            btnBack.Location = new Point(891, 24);
+            btnBack.Name = "btnBack";
+            btnBack.Size = new Size(103, 43);
+            btnBack.TabIndex = 4;
+            btnBack.Text = "Zurück";
+            btnBack.UseVisualStyleBackColor = false;
+            btnBack.Click += btnBack_Click;
+
+            // lblMoves
+
+            lblMoves.AutoSize = true;
+            lblMoves.Font = new Font("Segoe UI", 12F);
+            lblMoves.ForeColor = Color.White;
+            lblMoves.Location = new Point(617, 31);
+            lblMoves.Name = "lblMoves";
+            lblMoves.Size = new Size(76, 28);
+            lblMoves.TabIndex = 3;
+            lblMoves.Text = "Züge: 0";
+
+            // lblTimer
+
+            lblTimer.AutoSize = true;
+            lblTimer.Font = new Font("Segoe UI", 12F);
+            lblTimer.ForeColor = Color.White;
+            lblTimer.Location = new Point(423, 31);
+            lblTimer.Name = "lblTimer";
+            lblTimer.Size = new Size(102, 28);
+            lblTimer.TabIndex = 2;
+            lblTimer.Text = "Zeit: 00:00";
+
+            // lblUser
+
+            lblUser.AutoSize = true;
+            lblUser.Font = new Font("Segoe UI", 12F);
+            lblUser.ForeColor = Color.White;
+            lblUser.Location = new Point(160, 31);
+            lblUser.Name = "lblUser";
+            lblUser.Size = new Size(89, 28);
+            lblUser.TabIndex = 1;
+            lblUser.Text = "Spieler: -";
+
+            // lblMode
+
+            lblMode.AutoSize = true;
+            lblMode.Font = new Font("Segoe UI", 12F);
+            lblMode.ForeColor = Color.White;
+            lblMode.Location = new Point(14, 31);
+            lblMode.Name = "lblMode";
+            lblMode.Size = new Size(90, 28);
+            lblMode.TabIndex = 0;
+            lblMode.Text = "Modus: -";
+
+            // flpCards
+
+            flpCards.BackColor = Color.FromArgb(30, 30, 30);
+            flpCards.Dock = DockStyle.Fill;
+            flpCards.Location = new Point(0, 93);
+            flpCards.Name = "flpCards";
+            flpCards.Padding = new Padding(11, 13, 11, 13);
+            flpCards.Size = new Size(1029, 774);
+            flpCards.TabIndex = 1;
+
+            // GameForm
+
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(25, 25, 25);
+            ClientSize = new Size(1029, 867);
+            Controls.Add(flpCards);
+            Controls.Add(pnlTop);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
+            Name = "GameForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Memory Game";
+            pnlTop.ResumeLayout(false);
+            pnlTop.PerformLayout();
+            ResumeLayout(false);
+        }
     }
 }
