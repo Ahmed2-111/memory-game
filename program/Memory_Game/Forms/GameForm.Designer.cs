@@ -1,7 +1,7 @@
 ﻿using System.Drawing;
 using System.Windows.Forms;
 
-namespace Memory_game.Forms
+namespace Memory_Game.Forms
 {
     partial class GameForm
     {

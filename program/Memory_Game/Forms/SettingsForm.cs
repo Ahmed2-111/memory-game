@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Memory_game.Forms
+namespace Memory_Game.Forms
 {
     public partial class SettingsForm : Form
     {

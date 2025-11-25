@@ -1,4 +1,4 @@
-﻿namespace Memory_game.Forms
+﻿namespace Memory_Game.Forms
 {
     partial class SettingsForm
     {
