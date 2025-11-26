@@ -6,38 +6,34 @@ using System.Threading.Tasks;
 
 namespace Memory_Game.Logic
 {
-    public class GameBoard
+    public class Board
     {
-        public int Rows { get; }
-        public int Columns { get; }
-        public Card[,] Cards { get; }
+        private readonly Random rnd = new Random();
 
-        public GameBoard(int rows, int columns, List<Card> allCards)
+        public List<Card> Cards { get; private set; }
+
+        public Board(List<Image> imageSet, int cardCount)
         {
-            Rows = rows;
-            Columns = columns;
-            Cards = new Card[rows, columns];
-
-            InitializeBoard(allCards);
+            Cards = GenerateBoard(imageSet, cardCount);
         }
 
-        private void InitializeBoard(List<Card> cards)
+        private List<Card> GenerateBoard(List<Image> imageSet, int cardCount)
         {
-            // Karten mischen
-            var random = new Random();
-            var shuffled = cards.OrderBy(x => random.Next()).ToList();
+            int pairCount = cardCount / 2;
 
-            int index = 0;
+            // Bilder für Paare wählen
+            var selected = imageSet.Take(pairCount).ToList();
+            var duplicated = selected.Concat(selected).ToList();
 
-            // 2D Array füllen
-            for (int r = 0; r < Rows; r++)
+            // Shuffle
+            for (int i = duplicated.Count - 1; i > 0; i--)
             {
-                for (int c = 0; c < Columns; c++)
-                {
-                    Cards[r, c] = shuffled[index];
-                    index++;
-                }
+                int j = rnd.Next(i + 1);
+                (duplicated[i], duplicated[j]) = (duplicated[j], duplicated[i]);
             }
+
+            // In Card-Objekte umwandeln
+            return duplicated.Select(img => new Card(img)).ToList();
         }
     }
 }
