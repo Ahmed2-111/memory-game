@@ -156,7 +156,7 @@ namespace Memory_Game.Forms
                 }
                 else
                 {
-                    btn.BackgroundImage = Properties.Resources.orange;
+                    btn.BackgroundImage = Properties.Resources.questionmark;
                 }
 
                 btn.BackgroundImageLayout = ImageLayout.Stretch;

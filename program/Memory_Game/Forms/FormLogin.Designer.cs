@@ -54,7 +54,7 @@
             lblTitle.Size = new Size(328, 50);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "🎮 Memory Spiel";
-            lblTitle.Click += lblTitle_Click;
+            
             // 
             // lblSubtitle
             // 
@@ -66,7 +66,7 @@
             lblSubtitle.Size = new Size(174, 25);
             lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "Bitte melde dich an";
-            lblSubtitle.Click += lblSubtitle_Click;
+            
             // 
             // lblUsername
             // 
@@ -86,7 +86,7 @@
             txtUsername.Name = "txtUsername";
             txtUsername.Size = new Size(300, 34);
             txtUsername.TabIndex = 3;
-            txtUsername.TextChanged += txtUsername_TextChanged;
+            
             // 
             // btnLogin
             // 
