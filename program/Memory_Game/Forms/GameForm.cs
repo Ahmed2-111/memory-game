@@ -112,9 +112,9 @@ namespace Memory_Game.Forms
             RefreshUI();
         }
 
-        
+
         //  Kartenklick UI 
-       
+
         private void Card_Click(object sender, EventArgs e)
         {
             Button clickedBtn = (Button)sender;
@@ -122,23 +122,15 @@ namespace Memory_Game.Forms
 
             bool isMatch, isComplete;
 
-            // Logik entscheidet
             if (!logic.TryFlipCard(index, out isMatch, out isComplete))
                 return;
 
             RefreshUI();
 
-            if (!isMatch)
+            // Nur wenn 2 Karten offen sind & NICHT matchen
+            if (!isMatch && logic.TwoCardsOpened)
             {
-                var t = new System.Windows.Forms.Timer();
-                t.Interval = 800;
-                t.Tick += (s, args) =>
-                {
-                    t.Stop();
-                    logic.ResetFailedPair();
-                    RefreshUI();
-                };
-                t.Start();
+                logic.HandleWrongPair(RefreshUI);
             }
 
             if (isComplete)
@@ -147,9 +139,10 @@ namespace Memory_Game.Forms
             }
         }
 
-        
+
+
         //  UI aktualisieren anhand des Zustands der Logik
-        
+
         private void RefreshUI()
         {
             for (int i = 0; i < logic.Board.Cards.Count; i++)
