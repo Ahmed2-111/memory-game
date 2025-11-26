@@ -14,7 +14,13 @@ namespace Memory_Game.Forms
 
         private void InitializeComponent()
         {
-
+            SuspendLayout();
+            // 
+            // HighscoreForm
+            // 
+            ClientSize = new Size(282, 253);
+            Name = "HighscoreForm";
+            ResumeLayout(false);
         }
     }
 }

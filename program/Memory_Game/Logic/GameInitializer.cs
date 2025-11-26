@@ -7,13 +7,17 @@ namespace Memory_Game.Logic
     {
         public static void StartNewGame(GameSettings settings, Form parent)
         {
-            // Neues Spiel-Fenster erstellen
-            var gameForm = new GameForm(settings.PairCount, settings.Theme);
+            
+
+            string mode = settings.Mode;
+            
+
+            var gameForm = new GameForm(mode);
 
             
             
 
-            // Schließe Hauptmenü, wenn Spiel startet
+            
            gameForm.FormClosed += (_, __) => parent.Show();
 
             parent.Hide();

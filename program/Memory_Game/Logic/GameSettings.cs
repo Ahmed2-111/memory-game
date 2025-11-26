@@ -1,29 +1,24 @@
-﻿
-namespace Memory_Game.Logic
+﻿namespace Memory_Game.Logic
 {
     public class GameSettings
     {
-        public string Difficulty { get; set; }
-        public string Theme { get; set; }
-        public int PairCount { get; set; }
+        public string Mode { get; set; }          
+                
+        public int PairCount { get; set; }        
 
-        public GameSettings(string difficulty, string theme)
+        public GameSettings(string mode)
         {
-            Difficulty = difficulty;
-            Theme = theme;
-            PairCount = DeterminePairCount(difficulty);
-        }
+            Mode = mode;
+            
 
-        private int DeterminePairCount(string difficulty)
-        {
-            return difficulty switch
+            
+            PairCount = mode switch
             {
-                "Einfach" => 6,
-                "Mittel" => 8,
-                "Schwer" => 12,
-                _ => 8
+                "Einfach" => 12,
+                "Mittel" => 24,
+                "Schwer" => 36,
+                _ => 12
             };
         }
-
     }
 }

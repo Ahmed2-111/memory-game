@@ -3,23 +3,27 @@ using System.Drawing;
 using System.Windows.Forms;
 using System.Linq;
 using System.Collections.Generic;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Memory_Game.Forms
 {
     public partial class GameForm : Form
     {
         private string mode;
-        private string theme;
+       
         private List<Image> fruitImages = new List<Image>();
+        private List<Image> animalImages = new List<Image>();
+        private List<Image> objectImages = new List<Image>();
         private readonly Random random = new Random();
 
 
-        public GameForm(string mode)
+        public GameForm(string mode )
         {
             InitializeComponent();
 
             this.mode = mode;
-            this.theme = "Früchte";
+            
+
 
             LoadResources();
             InitializeTopBar();
@@ -27,18 +31,7 @@ namespace Memory_Game.Forms
         }
 
 
-        public GameForm(int pairCount, string theme)
-        {
-            InitializeComponent();
-
-            this.mode = $"{theme} – {pairCount} Paare";
-            this.theme = theme;
-
-            LoadResources();
-            InitializeTopBar();
-
-            CreateCardGrid(pairCount * 2);
-        }
+       
 
 
 
@@ -54,6 +47,37 @@ namespace Memory_Game.Forms
                 Properties.Resources.pear,
                 Properties.Resources.watermelon
             };
+
+            animalImages = new List<Image>
+            {
+                Properties.Resources.cat,
+                Properties.Resources.dog,
+                Properties.Resources.lion,
+                Properties.Resources.monkey,
+                Properties.Resources.panda,
+                Properties.Resources.elephant,
+                Properties.Resources.bird,
+                Properties.Resources.fish
+            };
+
+
+            objectImages = new List<Image>   
+            {
+              Properties.Resources.bus,
+              Properties.Resources.house,
+              Properties.Resources.key,
+              Properties.Resources.bicycle,
+              Properties.Resources.camera,
+              Properties.Resources.padlock,
+              Properties.Resources.star,
+              Properties.Resources.encrypted,
+              Properties.Resources.ship,
+              Properties.Resources.heart
+
+            };
+
+
+
         }
 
 
@@ -72,56 +96,54 @@ namespace Memory_Game.Forms
         {
             int cardCount = mode switch
             {
-                "Einfach" => 6,
-                "Mittel" => 8,
-                "Schwer" => 12,
-                _ => 6,
+                "Einfach" => 12,
+                "Mittel" => 16,
+                "schwer" => 20,
+                _ => 12,
             };
 
             CreateCardGrid(cardCount);
         }
 
-
+      
 
         private void CreateCardGrid(int cardCount)
         {
             flpCards.Controls.Clear();
 
-            if (theme == "Früchte")
+            // Automatisches Theme je Modus
+            List<Image> selectedSet = mode switch
             {
-                int pairCount = cardCount / 2;
+                "Einfach" => fruitImages,                   
+                "Mittel" => animalImages,
 
-                
-                var selected = fruitImages.Take(pairCount).ToList();
+                "schwer" => objectImages,
+                _ => fruitImages
+            };
 
-                // Paare erstellen
-                var cards = selected.Concat(selected).ToList();
+            int pairCount = cardCount / 2;
 
-                
-                for (int i = cards.Count - 1; i > 0; i--)
-                {
-                    int j = random.Next(i + 1);
-                    (cards[i], cards[j]) = (cards[j], cards[i]);
-                }
+            var selectedImages = selectedSet.Take(pairCount).ToList();
 
-                // Button
-                foreach (var img in cards)
-                {
-                    Button card = CreateCardButton();
-                    card.BackgroundImage = img;
-                    card.BackgroundImageLayout = ImageLayout.Stretch;
-                    flpCards.Controls.Add(card);
-                }
+            var cards = selectedImages.Concat(selectedImages).ToList();
+
+            // Shuffle
+            for (int i = cards.Count - 1; i > 0; i--)
+            {
+                int j = random.Next(i + 1);
+                (cards[i], cards[j]) = (cards[j], cards[i]);
             }
-            else
+
+            foreach (Image img in cards)
             {
-                
-                for (int i = 0; i < cardCount; i++)
-                {
-                    flpCards.Controls.Add(CreateCardButton());
-                }
+                Button card = CreateCardButton();
+                card.BackgroundImage = img;
+                card.BackgroundImageLayout = ImageLayout.Stretch;
+                flpCards.Controls.Add(card);
             }
         }
+
+
 
 
 

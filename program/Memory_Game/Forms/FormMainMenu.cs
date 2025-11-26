@@ -1,30 +1,43 @@
-﻿using Memory_Game.Logic;
+﻿
 using System;
 using System.Windows.Forms;
 namespace Memory_Game.Forms
 {
     public partial class FormMainMenu : Form
     {
+        private string selectedTheme = "Früchte";
         public FormMainMenu()
         {
             InitializeComponent();
+
+          
         }
+
+        
         private void BtnStartEasy_Click(object sender, EventArgs e)
         {
-            var settings = new GameSettings("Einfach", "Früchte");
-            GameInitializer.StartNewGame(settings, this);
+           
+            var game = new GameForm("Einfach");
+            game.Show();
+            this.Hide();
         }
 
         private void BtnStartMedium_Click(object sender, EventArgs e)
         {
-            var settings = new GameSettings("Mittel", "Früchte");
-            GameInitializer.StartNewGame(settings, this);
+            
+            var game = new GameForm("Mittel");
+            game.Show();
+            this.Hide();
         }
 
         private void BtnStartHard_Click(object sender, EventArgs e)
         {
-            var settings = new GameSettings("Schwer", "Früchte");
-            GameInitializer.StartNewGame(settings, this);
+            var game = new GameForm("schwer");
+            game.Show();
+            this.Hide();
+
         }
+
+
     }
 }
