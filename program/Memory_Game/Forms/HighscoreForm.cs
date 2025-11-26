@@ -12,15 +12,10 @@ namespace Memory_Game.Forms
 
         }
 
-        private void InitializeComponent()
+        private void btnBack_Click(object sender, EventArgs e)
         {
-            SuspendLayout();
-            // 
-            // HighscoreForm
-            // 
-            ClientSize = new Size(282, 253);
-            Name = "HighscoreForm";
-            ResumeLayout(false);
+            new FormMainMenu().Show();
+            this.Close();
         }
     }
 }
