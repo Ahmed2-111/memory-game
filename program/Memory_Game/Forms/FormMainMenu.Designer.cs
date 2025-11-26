@@ -102,7 +102,7 @@
             lblEasyInfo.Name = "lblEasyInfo";
             lblEasyInfo.Size = new Size(162, 23);
             lblEasyInfo.TabIndex = 1;
-            lblEasyInfo.Text = "4x3 Karten (6 Paare)";
+            lblEasyInfo.Text = "12 Karten (6 Paare)";
             // 
             // btnStartEasy
             // 
@@ -144,7 +144,7 @@
             lblMediumInfo.Name = "lblMediumInfo";
             lblMediumInfo.Size = new Size(162, 23);
             lblMediumInfo.TabIndex = 1;
-            lblMediumInfo.Text = "4x4 Karten (8 Paare)";
+            lblMediumInfo.Text = "16 Karten (8 Paare)";
             // 
             // btnStartMedium
             // 
@@ -186,7 +186,7 @@
             lblHardInfo.Name = "lblHardInfo";
             lblHardInfo.Size = new Size(171, 23);
             lblHardInfo.TabIndex = 1;
-            lblHardInfo.Text = "6x4 Karten (12 Paare)";
+            lblHardInfo.Text = "24 Karten (12 Paare)";
             // 
             // btnStartHard
             // 
