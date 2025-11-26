@@ -1,0 +1,93 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+
+namespace Memory_Game.Logic
+{
+    public class GameLogic
+    {
+        public Board Board { get; private set; }
+        public int Moves { get; private set; }
+        public string Mode { get; }
+
+        private Card firstCard;
+        private Card secondCard;
+
+        public GameLogic(string mode, Dictionary<string, List<Image>> imageSets)
+        {
+            Mode = mode;
+
+            int cardCount = GetCardCount(mode);
+            var set = imageSets[mode];
+
+            Board = new Board(set, cardCount);
+        }
+
+        private int GetCardCount(string mode)
+        {
+            return mode switch
+            {
+                "Einfach" => 12,
+                "Mittel" => 16,
+                "schwer" => 20,
+                _ => 12,
+            };
+        }
+
+        // UI ruft diese Methode auf wenn eine Karte angeklickt wird
+        public bool TryFlipCard(int index, out bool isMatch, out bool isComplete)
+        {
+            isMatch = false;
+            isComplete = false;
+
+            Card clicked = Board.Cards[index];
+
+            if (clicked.IsRevealed || clicked.IsMatched)
+                return false;
+
+            clicked.IsRevealed = true;
+
+            if (firstCard == null)
+            {
+                firstCard = clicked;
+                return true;
+            }
+
+            secondCard = clicked;
+            Moves++;
+
+            // MATCH?
+            if (firstCard.Image == secondCard.Image)
+            {
+                firstCard.IsMatched = true;
+                secondCard.IsMatched = true;
+
+                isMatch = true;
+                firstCard = null;
+                secondCard = null;
+
+                isComplete = Board.Cards.All(c => c.IsMatched);
+                return true;
+            }
+
+            // Kein Match → UI soll später wieder umdrehen
+            return true;
+        }
+
+        // Wird von UI aufgerufen wenn die 2 Karten zurückgedreht werden sollen
+        public void ResetFailedPair()
+        {
+            if (firstCard != null) firstCard.IsRevealed = false;
+            if (secondCard != null) secondCard.IsRevealed = false;
+
+            firstCard = null;
+            secondCard = null;
+        }
+    }
+}
