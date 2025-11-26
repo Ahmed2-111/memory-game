@@ -1,40 +1,40 @@
-﻿using System;
+﻿using Memory_Game.Logic;
+using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
-using System.Linq;
-using System.Collections.Generic;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Memory_Game.Forms
 {
     public partial class GameForm : Form
     {
         private string mode;
-       
-        private List<Image> fruitImages = new List<Image>();
-        private List<Image> animalImages = new List<Image>();
-        private List<Image> objectImages = new List<Image>();
-        private readonly Random random = new Random();
 
+        private List<Image> fruitImages;
+        private List<Image> animalImages;
+        private List<Image> objectImages;
 
-        public GameForm(string mode )
+        private Dictionary<string, List<Image>> imageSets;
+
+        private GameLogic logic;
+
+        public GameForm(string mode)
         {
             InitializeComponent();
 
             this.mode = mode;
-            
-
 
             LoadResources();
+            CreateImageSetDictionary();
+
+            logic = new GameLogic(mode, imageSets);
+
             InitializeTopBar();
-            CreateBoardBasedOnMode();
+            BuildUIBoard();
         }
 
-
-       
-
-
-
+        
+        //  Ressourcen laden (UI darf das tun)
         
         private void LoadResources()
         {
@@ -60,28 +60,34 @@ namespace Memory_Game.Forms
                 Properties.Resources.fish
             };
 
-
-            objectImages = new List<Image>   
+            objectImages = new List<Image>
             {
-              Properties.Resources.bus,
-              Properties.Resources.house,
-              Properties.Resources.key,
-              Properties.Resources.bicycle,
-              Properties.Resources.camera,
-              Properties.Resources.padlock,
-              Properties.Resources.star,
-              Properties.Resources.encrypted,
-              Properties.Resources.ship,
-              Properties.Resources.heart
-
+                Properties.Resources.bus,
+                Properties.Resources.house,
+                Properties.Resources.key,
+                Properties.Resources.bicycle,
+                Properties.Resources.camera,
+                Properties.Resources.padlock,
+                Properties.Resources.star,
+                Properties.Resources.encrypted,
+                Properties.Resources.ship,
+                Properties.Resources.heart
             };
-
-
-
         }
 
+        private void CreateImageSetDictionary()
+        {
+            imageSets = new Dictionary<string, List<Image>>
+            {
+                { "Einfach", fruitImages },
+                { "Mittel", animalImages },
+                { "schwer", objectImages }
+            };
+        }
 
-
+        
+        //  UI Setup
+        
         private void InitializeTopBar()
         {
             lblMode.Text = "Modus: " + mode;
@@ -90,63 +96,85 @@ namespace Memory_Game.Forms
             lblMoves.Text = "Züge: 0";
         }
 
-
-
-        private void CreateBoardBasedOnMode()
-        {
-            int cardCount = mode switch
-            {
-                "Einfach" => 12,
-                "Mittel" => 16,
-                "schwer" => 20,
-                _ => 12,
-            };
-
-            CreateCardGrid(cardCount);
-        }
-
-      
-
-        private void CreateCardGrid(int cardCount)
+        private void BuildUIBoard()
         {
             flpCards.Controls.Clear();
+            var cards = logic.Board.Cards;
 
-            // Automatisches Theme je Modus
-            List<Image> selectedSet = mode switch
+            for (int i = 0; i < cards.Count; i++)
             {
-                "Einfach" => fruitImages,                   
-                "Mittel" => animalImages,
-
-                "schwer" => objectImages,
-                _ => fruitImages
-            };
-
-            int pairCount = cardCount / 2;
-
-            var selectedImages = selectedSet.Take(pairCount).ToList();
-
-            var cards = selectedImages.Concat(selectedImages).ToList();
-
-            // Shuffle
-            for (int i = cards.Count - 1; i > 0; i--)
-            {
-                int j = random.Next(i + 1);
-                (cards[i], cards[j]) = (cards[j], cards[i]);
+                Button btn = CreateCardButton();
+                btn.Tag = i;
+                btn.Click += Card_Click;
+                flpCards.Controls.Add(btn);
             }
 
-            foreach (Image img in cards)
+            RefreshUI();
+        }
+
+        
+        //  Kartenklick UI 
+       
+        private void Card_Click(object sender, EventArgs e)
+        {
+            Button clickedBtn = (Button)sender;
+            int index = (int)clickedBtn.Tag;
+
+            bool isMatch, isComplete;
+
+            // Logik entscheidet
+            if (!logic.TryFlipCard(index, out isMatch, out isComplete))
+                return;
+
+            RefreshUI();
+
+            if (!isMatch)
             {
-                Button card = CreateCardButton();
-                card.BackgroundImage = img;
-                card.BackgroundImageLayout = ImageLayout.Stretch;
-                flpCards.Controls.Add(card);
+                var t = new System.Windows.Forms.Timer();
+                t.Interval = 800;
+                t.Tick += (s, args) =>
+                {
+                    t.Stop();
+                    logic.ResetFailedPair();
+                    RefreshUI();
+                };
+                t.Start();
+            }
+
+            if (isComplete)
+            {
+                MessageBox.Show("Glückwunsch, du hast das Spiel beendet!");
             }
         }
 
+        
+        //  UI aktualisieren anhand des Zustands der Logik
+        
+        private void RefreshUI()
+        {
+            for (int i = 0; i < logic.Board.Cards.Count; i++)
+            {
+                var card = logic.Board.Cards[i];
+                Button btn = (Button)flpCards.Controls[i];
 
+                if (card.IsRevealed || card.IsMatched)
+                {
+                    btn.BackgroundImage = card.Image;
+                }
+                else
+                {
+                    btn.BackgroundImage = Properties.Resources.orange;
+                }
 
+                btn.BackgroundImageLayout = ImageLayout.Stretch;
+            }
 
+            lblMoves.Text = "Züge: " + logic.Moves;
+        }
 
+        
+        //  UI – Kartenaussehen
+     
         private Button CreateCardButton()
         {
             return new Button
@@ -160,8 +188,6 @@ namespace Memory_Game.Forms
                 Cursor = Cursors.Hand
             };
         }
-
-
 
         private void btnBack_Click(object sender, EventArgs e)
         {
