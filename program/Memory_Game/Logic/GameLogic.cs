@@ -18,6 +18,8 @@ namespace Memory_Game.Logic
 
         private Card firstCard;
         private Card secondCard;
+        public bool TwoCardsOpened => firstCard != null && secondCard != null;
+
 
         public GameLogic(string mode, Dictionary<string, List<Image>> imageSets)
         {
@@ -89,5 +91,20 @@ namespace Memory_Game.Logic
             firstCard = null;
             secondCard = null;
         }
+        public void HandleWrongPair(Action refreshUI)
+        {
+            var t = new System.Windows.Forms.Timer();
+            t.Interval = 800;
+            t.Tick += (s, args) =>
+            {
+                t.Stop();
+                t.Dispose();
+
+                ResetFailedPair();
+                refreshUI();
+            };
+            t.Start();
+        }
+
     }
 }
