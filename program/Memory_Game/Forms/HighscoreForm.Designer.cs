@@ -17,7 +17,7 @@
             SuspendLayout();
 
             // Title
-            lblTitle.Text = "🏆 Highscores";
+            lblTitle.Text = "Highscores";
             lblTitle.Font = new Font("Segoe UI", 22, FontStyle.Bold);
             lblTitle.ForeColor = Color.White;
             lblTitle.Location = new Point(30, 20);
