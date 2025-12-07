@@ -15,6 +15,9 @@ namespace Memory_Game.Forms
 
         private string mode;
 
+        private System.Windows.Forms.Timer gameTimer;
+        private int elapsedSeconds;
+
         private List<Image> fruitImages;
         private List<Image> animalImages;
         private List<Image> objectImages;
@@ -27,10 +30,20 @@ namespace Memory_Game.Forms
         {
             InitializeComponent();
 
+
+
             this.mode = mode;
             this.isMultiplayer = isMultiplayer;
             this.player1 = player1;
             this.player2 = player2;
+
+            elapsedSeconds = 0;
+            lblTimer.Text = "Zeit: 00:00";
+
+            gameTimer = new System.Windows.Forms.Timer();
+            gameTimer.Interval = 1000;
+            gameTimer.Tick += GameTimer_Tick;
+            gameTimer.Start();
 
             LoadResources();
             CreateImageSetDictionary();
@@ -98,7 +111,7 @@ namespace Memory_Game.Forms
 
         private void InitializeTopBar()
         {
-            lblMode.Text = "Modus: " + mode;
+            lblMode.Text = "Schwierigkeit: " + mode;
             lblUser.Text = "Spieler: -";
             lblTimer.Text = "Zeit: 00:00";
             lblMoves.Text = "Züge: 0";
@@ -225,6 +238,16 @@ namespace Memory_Game.Forms
                 ForeColor = Color.White,
                 Cursor = Cursors.Hand
             };
+        }
+
+        private void GameTimer_Tick(object sender, EventArgs e)
+        {
+            elapsedSeconds++;
+
+            int minutes = elapsedSeconds / 60;
+            int seconds = elapsedSeconds % 60;
+
+            lblTimer.Text = $"Zeit: {minutes:00}:{seconds:00}";
         }
 
         private void btnBack_Click(object sender, EventArgs e)
