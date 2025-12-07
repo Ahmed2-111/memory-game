@@ -156,6 +156,9 @@ namespace Memory_Game.Forms
 
             if (isComplete)
             {
+                gameTimer.Stop();
+                logic.SetElapsedTime(elapsedSeconds);
+
 
                 if (logic.IsMultiplayer)
                 {
