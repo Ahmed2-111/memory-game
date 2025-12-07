@@ -157,6 +157,41 @@ namespace Memory_Game.Forms
                         $"Punkte {player2}: {logic.Player2Points}"
                     );
                 }
+
+                if (!logic.IsMultiplayer)   // Nur Einzelspieler
+                {
+                    HighscoreManager.SaveHighscore(new HighscoreEntry
+                    {
+                        Player = logic.WinnerName,                // "Spieler 1"
+                        TimeSeconds = logic.TotalTimeSeconds,     // gemessene Zeit
+                        Moves = logic.Moves,                      // Züge
+                        Mode = mode                               // Einfach/Mittel/Schwer
+                    });
+
+                    if (!logic.IsMultiplayer)
+                    {
+                        var entry = new HighscoreEntry
+                        {
+                            Player = logic.WinnerName,
+                            TimeSeconds = logic.TotalTimeSeconds,
+                            Moves = logic.Moves,
+                            Mode = mode
+                        };
+
+                        HighscoreManager.SaveHighscore(entry);
+
+                        MessageBox.Show(
+                            $"Highscore gespeichert!\n\n" +
+                            $"Name: {entry.Player}\n" +
+                            $"Zeit: {entry.TimeSeconds} Sekunden\n" +
+                            $"Züge: {entry.Moves}\n" +
+                            $"Modus: {entry.Mode}"
+                        );
+                    }
+
+
+                }
+
                 else
                 {
                     MessageBox.Show("Glückwunsch, du hast das Spiel beendet!");

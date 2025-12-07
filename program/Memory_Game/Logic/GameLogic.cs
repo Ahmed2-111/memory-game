@@ -1,12 +1,12 @@
-﻿using System;
+﻿using Microsoft.VisualBasic.Logging;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Memory_Game.Logic
 {
@@ -20,6 +20,10 @@ namespace Memory_Game.Logic
 
         public Board Board { get; private set; }
         public int Moves { get; private set; }
+
+        public int TotalTimeSeconds { get; private set; }
+        public string WinnerName { get; private set; }
+
         public string Mode { get; }
 
         private Card firstCard;
@@ -129,6 +133,12 @@ namespace Memory_Game.Logic
         {
             CurrentPlayer = (CurrentPlayer == 1) ? 2 : 1; 
         }
+
+        public void SetElapsedTime(int seconds)
+        {
+            TotalTimeSeconds = seconds;
+        }
+
 
 
     }
