@@ -83,6 +83,7 @@
             panelEasy.Name = "panelEasy";
             panelEasy.Size = new Size(230, 200);
             panelEasy.TabIndex = 2;
+            panelEasy.Paint += panelEasy_Paint;
             // 
             // lblEasy
             // 
@@ -100,7 +101,7 @@
             lblEasyInfo.Font = new Font("Segoe UI", 10F);
             lblEasyInfo.Location = new Point(50, 60);
             lblEasyInfo.Name = "lblEasyInfo";
-            lblEasyInfo.Size = new Size(162, 23);
+            lblEasyInfo.Size = new Size(154, 23);
             lblEasyInfo.TabIndex = 1;
             lblEasyInfo.Text = "12 Karten (6 Paare)";
             // 
@@ -142,7 +143,7 @@
             lblMediumInfo.Font = new Font("Segoe UI", 10F);
             lblMediumInfo.Location = new Point(50, 60);
             lblMediumInfo.Name = "lblMediumInfo";
-            lblMediumInfo.Size = new Size(162, 23);
+            lblMediumInfo.Size = new Size(154, 23);
             lblMediumInfo.TabIndex = 1;
             lblMediumInfo.Text = "16 Karten (8 Paare)";
             // 
@@ -184,7 +185,7 @@
             lblHardInfo.Font = new Font("Segoe UI", 10F);
             lblHardInfo.Location = new Point(40, 60);
             lblHardInfo.Name = "lblHardInfo";
-            lblHardInfo.Size = new Size(171, 23);
+            lblHardInfo.Size = new Size(163, 23);
             lblHardInfo.TabIndex = 1;
             lblHardInfo.Text = "24 Karten (12 Paare)";
             // 
