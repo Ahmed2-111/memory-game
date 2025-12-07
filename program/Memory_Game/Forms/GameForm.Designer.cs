@@ -10,6 +10,9 @@ namespace Memory_Game.Forms
         private Panel pnlTop;
         private Label lblMode;
         private Label lblUser;
+        private Label lblPlayerTurn;
+        private Label lblP1;
+        private Label lblP2;
         private Label lblTimer;
         private Label lblMoves;
         private Button btnBack;
@@ -35,9 +38,7 @@ namespace Memory_Game.Forms
             flpCards = new FlowLayoutPanel();
             pnlTop.SuspendLayout();
             SuspendLayout();
-
             // pnlTop
-
             pnlTop.BackColor = Color.FromArgb(35, 35, 35);
             pnlTop.Controls.Add(btnBack);
             pnlTop.Controls.Add(lblMoves);
@@ -49,9 +50,7 @@ namespace Memory_Game.Forms
             pnlTop.Name = "pnlTop";
             pnlTop.Size = new Size(1029, 93);
             pnlTop.TabIndex = 0;
-
             // btnBack
-
             btnBack.BackColor = Color.FromArgb(60, 60, 60);
             btnBack.FlatAppearance.BorderSize = 0;
             btnBack.FlatStyle = FlatStyle.Flat;
@@ -64,9 +63,7 @@ namespace Memory_Game.Forms
             btnBack.Text = "Zurück";
             btnBack.UseVisualStyleBackColor = false;
             btnBack.Click += btnBack_Click;
-
             // lblMoves
-
             lblMoves.AutoSize = true;
             lblMoves.Font = new Font("Segoe UI", 12F);
             lblMoves.ForeColor = Color.White;
@@ -75,9 +72,7 @@ namespace Memory_Game.Forms
             lblMoves.Size = new Size(76, 28);
             lblMoves.TabIndex = 3;
             lblMoves.Text = "Züge: 0";
-
             // lblTimer
-
             lblTimer.AutoSize = true;
             lblTimer.Font = new Font("Segoe UI", 12F);
             lblTimer.ForeColor = Color.White;
@@ -86,9 +81,7 @@ namespace Memory_Game.Forms
             lblTimer.Size = new Size(102, 28);
             lblTimer.TabIndex = 2;
             lblTimer.Text = "Zeit: 00:00";
-
             // lblUser
-
             lblUser.AutoSize = true;
             lblUser.Font = new Font("Segoe UI", 12F);
             lblUser.ForeColor = Color.White;
@@ -97,9 +90,7 @@ namespace Memory_Game.Forms
             lblUser.Size = new Size(89, 28);
             lblUser.TabIndex = 1;
             lblUser.Text = "Spieler: -";
-
             // lblMode
-
             lblMode.AutoSize = true;
             lblMode.Font = new Font("Segoe UI", 12F);
             lblMode.ForeColor = Color.White;
@@ -108,9 +99,7 @@ namespace Memory_Game.Forms
             lblMode.Size = new Size(90, 28);
             lblMode.TabIndex = 0;
             lblMode.Text = "Modus: -";
-
             // flpCards
-
             flpCards.BackColor = Color.FromArgb(30, 30, 30);
             flpCards.Dock = DockStyle.Fill;
             flpCards.Location = new Point(0, 93);
@@ -118,9 +107,7 @@ namespace Memory_Game.Forms
             flpCards.Padding = new Padding(11, 13, 11, 13);
             flpCards.Size = new Size(1029, 774);
             flpCards.TabIndex = 1;
-
             // GameForm
-
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(25, 25, 25);
@@ -135,6 +122,22 @@ namespace Memory_Game.Forms
             pnlTop.ResumeLayout(false);
             pnlTop.PerformLayout();
             ResumeLayout(false);
+            // PlayerTurn
+            lblPlayerTurn = new Label();
+            lblPlayerTurn.Location = new Point(20, 50);
+            lblPlayerTurn.Text = "Am Zug: Spieler 1";
+            Controls.Add(lblPlayerTurn);
+            // Player 1
+            lblP1 = new Label();
+            lblP1.Location = new Point(20, 70);
+            lblP1.Text = "Punkte P1: 0";
+            Controls.Add(lblP1);
+            // Player 2
+            lblP2 = new Label();
+            lblP2.Location = new Point(20, 90);
+            lblP2.Text = "Punkte P2: 0";
+            Controls.Add(lblP2);
+
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using Memory_Game.Logic;
+﻿using Memory_game.Logic;
+using Memory_Game.Logic;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -8,6 +9,10 @@ namespace Memory_Game.Forms
 {
     public partial class GameForm : Form
     {
+        private bool isMultiplayer;
+        private string player1;
+        private string player2;
+
         private string mode;
 
         private List<Image> fruitImages;
@@ -18,24 +23,27 @@ namespace Memory_Game.Forms
 
         private GameLogic logic;
 
-        public GameForm(string mode)
+        public GameForm(string mode, bool isMultiplayer, string player1 = null, string player2 = null)
         {
             InitializeComponent();
 
             this.mode = mode;
+            this.isMultiplayer = isMultiplayer;
+            this.player1 = player1;
+            this.player2 = player2;
 
             LoadResources();
             CreateImageSetDictionary();
 
-            logic = new GameLogic(mode, imageSets);
+            logic = new GameLogic(mode, imageSets, isMultiplayer);
 
             InitializeTopBar();
             BuildUIBoard();
         }
 
-        
+
         //  Ressourcen laden (UI darf das tun)
-        
+
         private void LoadResources()
         {
             fruitImages = new List<Image>
@@ -85,9 +93,9 @@ namespace Memory_Game.Forms
             };
         }
 
-        
+
         //  UI Setup
-        
+
         private void InitializeTopBar()
         {
             lblMode.Text = "Modus: " + mode;
@@ -135,7 +143,24 @@ namespace Memory_Game.Forms
 
             if (isComplete)
             {
-                MessageBox.Show("Glückwunsch, du hast das Spiel beendet!");
+
+                if (logic.IsMultiplayer)
+                {
+                    string winner;
+                    if (logic.Player1Points > logic.Player2Points) winner = $"{player1} gewinnt!";
+                    else if (logic.Player2Points > logic.Player1Points) winner = $" {player2} gewinnt!";
+                    else winner = "Unentschieden!";
+
+                    MessageBox.Show(
+                        $"Spiel vorbei!\n\n{winner}\n\n" +
+                        $"Punkte {player1}: {logic.Player1Points}\n" +
+                        $"Punkte {player2}: {logic.Player2Points}"
+                    );
+                }
+                else
+                {
+                    MessageBox.Show("Glückwunsch, du hast das Spiel beendet!");
+                }
             }
         }
 
@@ -145,6 +170,7 @@ namespace Memory_Game.Forms
 
         private void RefreshUI()
         {
+
             for (int i = 0; i < logic.Board.Cards.Count; i++)
             {
                 var card = logic.Board.Cards[i];
@@ -162,12 +188,31 @@ namespace Memory_Game.Forms
                 btn.BackgroundImageLayout = ImageLayout.Stretch;
             }
 
+            // --- Einzelspieler Standard ---
             lblMoves.Text = "Züge: " + logic.Moves;
+
+            // --- Multiplayer Bereich ---
+            if (logic.IsMultiplayer)
+            {
+                lblPlayerTurn.Text = "Am Zug: Spieler " + logic.CurrentPlayer;
+                lblP1.Text = "Punkte P1: " + logic.Player1Points;
+                lblP2.Text = "Punkte P2: " + logic.Player2Points;
+
+                lblPlayerTurn.Visible = true;
+                lblP1.Visible = true;
+                lblP2.Visible = true;
+            }
+            else
+            {
+                lblPlayerTurn.Visible = false;
+                lblP1.Visible = false;
+                lblP2.Visible = false;
+            }
         }
 
-        
+
         //  UI – Kartenaussehen
-     
+
         private Button CreateCardButton()
         {
             return new Button
@@ -184,8 +229,13 @@ namespace Memory_Game.Forms
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            new FormMainMenu().Show();
+            new FormMainMenu(isMultiplayer, player1, player2).Show();
             this.Close();
+        }
+
+        private void lblUser_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
