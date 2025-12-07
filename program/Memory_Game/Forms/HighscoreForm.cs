@@ -14,7 +14,7 @@ namespace Memory_Game.Forms
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            new FormMainMenu().Show();
+            new FormMainMenu(false, "Spieler 1", null).Show();
             this.Close();
         }
     }

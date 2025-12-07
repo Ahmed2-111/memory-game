@@ -12,6 +12,12 @@ namespace Memory_Game.Logic
 {
     public class GameLogic
     {
+        public bool IsMultiplayer { get; }
+
+        public int CurrentPlayer { get; private set; } = 1;
+        public int Player1Points { get; private set; }
+        public int Player2Points { get; private set; }
+
         public Board Board { get; private set; }
         public int Moves { get; private set; }
         public string Mode { get; }
@@ -20,10 +26,11 @@ namespace Memory_Game.Logic
         private Card secondCard;
         public bool TwoCardsOpened => firstCard != null && secondCard != null;
 
-
-        public GameLogic(string mode, Dictionary<string, List<Image>> imageSets)
+        
+        public GameLogic(string mode, Dictionary<string, List<Image>> imageSets, bool isMultiplayer)    
         {
             Mode = mode;
+            IsMultiplayer = isMultiplayer;
 
             int cardCount = GetCardCount(mode);
             var set = imageSets[mode];
@@ -38,7 +45,7 @@ namespace Memory_Game.Logic
                 "Einfach" => 12,
                 "Mittel" => 16,
                 "schwer" => 20,
-                _ => 12,
+                 _ => 12,
             };
         }
 
@@ -71,12 +78,25 @@ namespace Memory_Game.Logic
                 secondCard.IsMatched = true;
 
                 isMatch = true;
+
+                if (IsMultiplayer)
+                {
+                    if (CurrentPlayer == 1) Player1Points++;
+                    else Player2Points++;
+                }
+
                 firstCard = null;
                 secondCard = null;
 
-                isComplete = Board.Cards.All(c => c.IsMatched);
+                isComplete = Board.Cards.All(c => c.IsMatched); // prüft ob alle paare gefunden wurden
                 return true;
             }
+
+            if (IsMultiplayer)
+            {
+                SwitchPlayer();
+            }
+
 
             // Kein Match → UI soll später wieder umdrehen
             return true;
@@ -105,6 +125,11 @@ namespace Memory_Game.Logic
             };
             t.Start();
         }
+        private void SwitchPlayer() // Funktion für den Multiplayer ausschließlich
+        {
+            CurrentPlayer = (CurrentPlayer == 1) ? 2 : 1; 
+        }
+
 
     }
 }
