@@ -26,7 +26,16 @@ namespace Memory_Game.Forms
             btnStart.Visible = false;
         }
 
+        private void button2_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
 
+        //  MINIMIZE BUTTON FUNKTION
+        private void button1_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Minimized;
+        }
 
         private void btnContinue_Click(object sender, EventArgs e)
         {
@@ -60,74 +69,11 @@ namespace Memory_Game.Forms
         }
 
 
-        private void lblSubtitle_Click(object sender, EventArgs e)
-        {
 
-        }
 
-        private void btnLogin_Click(object sender, EventArgs e)
-        {
+       
 
-        }
 
-        private void lblTitle_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void panelBackground_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void radioButton1_CheckedChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void rbMultiplayer_CheckedChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblPlayer1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblPlayer2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnContinue_Click_1(object sender, EventArgs e)
-        {
-            if (rbSingleplayer.Checked)
-            {
-                lblPlayer1.Visible = true;
-                txtPlayer1.Visible = true;
-
-                lblPlayer2.Visible = false;
-                txtPlayer2.Visible = false;
-
-                btnStart.Visible = true;
-            }
-            else if (rbMultiplayer.Checked)
-            {
-                lblPlayer1.Visible = true;
-                txtPlayer1.Visible = true;
-
-                lblPlayer2.Visible = true;
-                txtPlayer2.Visible = true;
-
-                btnStart.Visible = true;
-            }
-            else
-            {
-                MessageBox.Show("Bitte wähle einen Spielmodus aus!");
-            }
-
-        }
 
         private void btnstart_Click(object sender, EventArgs e)
         {
@@ -148,5 +94,7 @@ namespace Memory_Game.Forms
             }
 
         }
+
+       
     }
 }

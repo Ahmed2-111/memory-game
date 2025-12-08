@@ -4,8 +4,21 @@
     {
         private System.ComponentModel.IContainer components = null;
 
+
+        private PictureBox pictureBox1;
+        private RadioButton rbSingleplayer;
+        private RadioButton rbMultiplayer;
+        private Button btnContinue;
+        private TextBox txtPlayer1;
+        private TextBox txtPlayer2;
+        private Button btnStart;
+        private Label lblPlayer1;
+        private Label lblPlayer2;
         private Panel panelBackground;
-        private Label lblTitle;
+
+        private Button button1; // minimize
+        private Button button2; // close
+
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -17,161 +30,187 @@
 
         private void InitializeComponent()
         {
-            panelBackground = new Panel();
-            lblTitle = new Label();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormLogin));
+            pictureBox1 = new PictureBox();
             rbSingleplayer = new RadioButton();
             rbMultiplayer = new RadioButton();
             btnContinue = new Button();
-            lblPlayer1 = new Label();
             txtPlayer1 = new TextBox();
-            lblPlayer2 = new Label();
             txtPlayer2 = new TextBox();
             btnStart = new Button();
+            lblPlayer1 = new Label();
+            lblPlayer2 = new Label();
+            panelBackground = new Panel();
+            button2 = new Button();
+            button1 = new Button();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panelBackground.SuspendLayout();
             SuspendLayout();
             // 
-            // panelBackground
+            // pictureBox1
             // 
-            panelBackground.BackColor = Color.Black;
-            panelBackground.BorderStyle = BorderStyle.FixedSingle;
-            panelBackground.Controls.Add(btnStart);
-            panelBackground.Controls.Add(txtPlayer2);
-            panelBackground.Controls.Add(lblPlayer2);
-            panelBackground.Controls.Add(txtPlayer1);
-            panelBackground.Controls.Add(lblPlayer1);
-            panelBackground.Controls.Add(btnContinue);
-            panelBackground.Controls.Add(rbMultiplayer);
-            panelBackground.Controls.Add(rbSingleplayer);
-            panelBackground.Controls.Add(lblTitle);
-            panelBackground.Location = new Point(-4, 1);
-            panelBackground.Name = "panelBackground";
-            panelBackground.Size = new Size(498, 453);
-            panelBackground.TabIndex = 0;
-            panelBackground.Paint += panelBackground_Paint;
-            // 
-            // lblTitle
-            // 
-            lblTitle.AutoSize = true;
-            lblTitle.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
-            lblTitle.ForeColor = SystemColors.ControlLightLight;
-            lblTitle.Location = new Point(100, 49);
-            lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(328, 50);
-            lblTitle.TabIndex = 0;
-            lblTitle.Text = "🎮 Memory Spiel";
-            lblTitle.Click += lblTitle_Click;
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(-1, -1);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(645, 510);
+            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox1.TabIndex = 9;
+            pictureBox1.TabStop = false;
             // 
             // rbSingleplayer
             // 
             rbSingleplayer.AutoSize = true;
             rbSingleplayer.BackColor = Color.Transparent;
-            rbSingleplayer.ForeColor = SystemColors.Window;
-            rbSingleplayer.Location = new Point(100, 168);
+            rbSingleplayer.Font = new Font("Showcard Gothic", 9F, FontStyle.Bold);
+            rbSingleplayer.ForeColor = Color.White;
+            rbSingleplayer.Location = new Point(138, 279);
             rbSingleplayer.Name = "rbSingleplayer";
-            rbSingleplayer.Size = new Size(113, 24);
-            rbSingleplayer.TabIndex = 1;
-            rbSingleplayer.TabStop = true;
+            rbSingleplayer.Size = new Size(151, 22);
+            rbSingleplayer.TabIndex = 9;
             rbSingleplayer.Text = "Einzelspieler";
             rbSingleplayer.UseVisualStyleBackColor = false;
-            rbSingleplayer.CheckedChanged += radioButton1_CheckedChanged;
             // 
             // rbMultiplayer
             // 
             rbMultiplayer.AutoSize = true;
             rbMultiplayer.BackColor = Color.Transparent;
-            rbMultiplayer.ForeColor = SystemColors.Window;
-            rbMultiplayer.Location = new Point(100, 198);
+            rbMultiplayer.Font = new Font("Showcard Gothic", 9F, FontStyle.Bold);
+            rbMultiplayer.ForeColor = Color.White;
+            rbMultiplayer.Location = new Point(138, 322);
             rbMultiplayer.Name = "rbMultiplayer";
-            rbMultiplayer.Size = new Size(108, 24);
-            rbMultiplayer.TabIndex = 2;
-            rbMultiplayer.TabStop = true;
+            rbMultiplayer.Size = new Size(143, 22);
+            rbMultiplayer.TabIndex = 8;
             rbMultiplayer.Text = "Mehrspieler";
             rbMultiplayer.UseVisualStyleBackColor = false;
-            rbMultiplayer.CheckedChanged += rbMultiplayer_CheckedChanged;
             // 
             // btnContinue
             // 
-            btnContinue.BackColor = Color.Transparent;
-            btnContinue.ForeColor = Color.Black;
-            btnContinue.Location = new Point(265, 179);
+            btnContinue.BackColor = Color.DarkTurquoise;
+            btnContinue.Font = new Font("Showcard Gothic", 10.2F, FontStyle.Bold);
+            btnContinue.Location = new Point(342, 386);
             btnContinue.Name = "btnContinue";
-            btnContinue.Size = new Size(113, 29);
-            btnContinue.TabIndex = 3;
+            btnContinue.Size = new Size(211, 34);
+            btnContinue.TabIndex = 7;
             btnContinue.Text = "Weiter";
             btnContinue.UseVisualStyleBackColor = false;
-            btnContinue.Click += btnContinue_Click_1;
-            // 
-            // lblPlayer1
-            // 
-            lblPlayer1.AutoSize = true;
-            lblPlayer1.BackColor = Color.White;
-            lblPlayer1.Location = new Point(113, 282);
-            lblPlayer1.Name = "lblPlayer1";
-            lblPlayer1.Size = new Size(70, 20);
-            lblPlayer1.TabIndex = 4;
-            lblPlayer1.Text = "Spieler 1:";
-            lblPlayer1.Visible = false;
-            lblPlayer1.Click += lblPlayer1_Click;
+            btnContinue.Click += btnContinue_Click;
             // 
             // txtPlayer1
             // 
-            txtPlayer1.Location = new Point(83, 319);
+            txtPlayer1.Location = new Point(428, 274);
             txtPlayer1.Name = "txtPlayer1";
             txtPlayer1.Size = new Size(125, 27);
-            txtPlayer1.TabIndex = 5;
+            txtPlayer1.TabIndex = 6;
             txtPlayer1.Visible = false;
-            // 
-            // lblPlayer2
-            // 
-            lblPlayer2.AutoSize = true;
-            lblPlayer2.BackColor = Color.White;
-            lblPlayer2.Location = new Point(289, 282);
-            lblPlayer2.Name = "lblPlayer2";
-            lblPlayer2.Size = new Size(70, 20);
-            lblPlayer2.TabIndex = 6;
-            lblPlayer2.Text = "Spieler 2:";
-            lblPlayer2.Visible = false;
-            lblPlayer2.Click += lblPlayer2_Click;
             // 
             // txtPlayer2
             // 
-            txtPlayer2.Location = new Point(265, 319);
+            txtPlayer2.Location = new Point(428, 333);
             txtPlayer2.Name = "txtPlayer2";
             txtPlayer2.Size = new Size(125, 27);
-            txtPlayer2.TabIndex = 7;
+            txtPlayer2.TabIndex = 5;
             txtPlayer2.Visible = false;
             // 
             // btnStart
             // 
-            btnStart.Location = new Point(193, 399);
+            btnStart.BackColor = Color.DarkTurquoise;
+            btnStart.Font = new Font("Showcard Gothic", 9F, FontStyle.Bold);
+            btnStart.Location = new Point(138, 371);
             btnStart.Name = "btnStart";
-            btnStart.Size = new Size(94, 29);
-            btnStart.TabIndex = 8;
+            btnStart.Size = new Size(151, 49);
+            btnStart.TabIndex = 4;
             btnStart.Text = "Start";
-            btnStart.UseVisualStyleBackColor = true;
+            btnStart.UseVisualStyleBackColor = false;
             btnStart.Visible = false;
             btnStart.Click += btnstart_Click;
+            // 
+            // lblPlayer1
+            // 
+            lblPlayer1.AutoSize = true;
+            lblPlayer1.BackColor = Color.Transparent;
+            lblPlayer1.Font = new Font("Showcard Gothic", 9F, FontStyle.Bold);
+            lblPlayer1.ForeColor = Color.White;
+            lblPlayer1.Location = new Point(331, 278);
+            lblPlayer1.Name = "lblPlayer1";
+            lblPlayer1.Size = new Size(91, 18);
+            lblPlayer1.TabIndex = 3;
+            lblPlayer1.Text = "Spieler 1:";
+            lblPlayer1.Visible = false;
+            // 
+            // lblPlayer2
+            // 
+            lblPlayer2.AutoSize = true;
+            lblPlayer2.BackColor = Color.Transparent;
+            lblPlayer2.Font = new Font("Showcard Gothic", 9F, FontStyle.Bold);
+            lblPlayer2.ForeColor = Color.White;
+            lblPlayer2.Location = new Point(330, 337);
+            lblPlayer2.Name = "lblPlayer2";
+            lblPlayer2.Size = new Size(92, 18);
+            lblPlayer2.TabIndex = 2;
+            lblPlayer2.Text = "Spieler 2:";
+            lblPlayer2.Visible = false;
+            // 
+            // panelBackground
+            // 
+            panelBackground.BackColor = Color.Black;
+            panelBackground.BorderStyle = BorderStyle.FixedSingle;
+            panelBackground.Controls.Add(button2);
+            panelBackground.Controls.Add(button1);
+            panelBackground.Controls.Add(lblPlayer2);
+            panelBackground.Controls.Add(lblPlayer1);
+            panelBackground.Controls.Add(btnStart);
+            panelBackground.Controls.Add(txtPlayer2);
+            panelBackground.Controls.Add(txtPlayer1);
+            panelBackground.Controls.Add(btnContinue);
+            panelBackground.Controls.Add(rbMultiplayer);
+            panelBackground.Controls.Add(rbSingleplayer);
+            panelBackground.Controls.Add(pictureBox1);
+            panelBackground.Location = new Point(0, -1);
+            panelBackground.Name = "panelBackground";
+            panelBackground.Size = new Size(645, 510);
+            panelBackground.TabIndex = 0;
+            // 
+            // button2
+            // 
+            button2.BackColor = Color.FromArgb(192, 0, 0);
+            button2.FlatAppearance.BorderSize = 0;
+            button2.FlatStyle = FlatStyle.Flat;
+            button2.Font = new Font("Arial", 10F, FontStyle.Bold);
+            button2.Location = new Point(600, 5);
+            button2.Name = "button2";
+            button2.Size = new Size(35, 28);
+            button2.TabIndex = 0;
+            button2.Text = "X";
+            button2.UseVisualStyleBackColor = false;
+            button2.Click += button2_Click;
+            // 
+            // button1
+            // 
+            button1.BackColor = Color.Azure;
+            button1.FlatAppearance.BorderSize = 0;
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.Font = new Font("Arial", 12F, FontStyle.Bold);
+            button1.Location = new Point(560, 5);
+            button1.Name = "button1";
+            button1.Size = new Size(35, 28);
+            button1.TabIndex = 1;
+            button1.Text = "–";
+            button1.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click;
             // 
             // FormLogin
             // 
             BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(492, 453);
+            ClientSize = new Size(642, 510);
             Controls.Add(panelBackground);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
+            FormBorderStyle = FormBorderStyle.None;
             Name = "FormLogin";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Memory Spiel – Login";
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panelBackground.ResumeLayout(false);
             panelBackground.PerformLayout();
             ResumeLayout(false);
         }
-        private RadioButton rbSingleplayer;
-        private RadioButton rbMultiplayer;
-        private Button btnContinue;
-        private Label lblPlayer1;
-        private TextBox txtPlayer1;
-        private TextBox txtPlayer2;
-        private Label lblPlayer2;
-        private Button btnStart;
     }
 }
