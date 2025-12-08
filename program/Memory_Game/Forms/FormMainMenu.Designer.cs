@@ -3,8 +3,6 @@
     partial class FormMainMenu
     {
         private System.ComponentModel.IContainer components = null;
-
-        private Label lblTitle;
         private Label lblSubtitle;
 
         private Panel panelEasy;
@@ -33,7 +31,7 @@
 
         private void InitializeComponent()
         {
-            lblTitle = new Label();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMainMenu));
             lblSubtitle = new Label();
             panelEasy = new Panel();
             lblEasy = new Label();
@@ -47,39 +45,34 @@
             lblHard = new Label();
             lblHardInfo = new Label();
             btnStartHard = new Button();
+            pictureBox1 = new PictureBox();
             panelEasy.SuspendLayout();
             panelMedium.SuspendLayout();
             panelHard.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
-            // 
-            // lblTitle
-            // 
-            lblTitle.AutoSize = true;
-            lblTitle.Font = new Font("Segoe UI", 28F, FontStyle.Bold);
-            lblTitle.Location = new Point(250, 40);
-            lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(407, 62);
-            lblTitle.TabIndex = 0;
-            lblTitle.Text = "🎮 Memory Spiel";
             // 
             // lblSubtitle
             // 
             lblSubtitle.AutoSize = true;
-            lblSubtitle.Font = new Font("Segoe UI", 12F);
-            lblSubtitle.Location = new Point(260, 100);
+            lblSubtitle.BackColor = Color.Ivory;
+            lblSubtitle.Font = new Font("Showcard Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSubtitle.Location = new Point(121, 298);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(473, 28);
+            lblSubtitle.Size = new Size(653, 26);
             lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "Finde alle Kartenpaare und trainiere dein Gedächtnis!";
+            lblSubtitle.Click += lblSubtitle_Click;
             // 
             // panelEasy
             // 
-            panelEasy.BackColor = Color.FromArgb(240, 255, 240);
+            panelEasy.BackColor = Color.MediumSeaGreen;
             panelEasy.BorderStyle = BorderStyle.FixedSingle;
             panelEasy.Controls.Add(lblEasy);
             panelEasy.Controls.Add(lblEasyInfo);
             panelEasy.Controls.Add(btnStartEasy);
-            panelEasy.Location = new Point(70, 180);
+            panelEasy.Font = new Font("Showcard Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            panelEasy.Location = new Point(70, 375);
             panelEasy.Name = "panelEasy";
             panelEasy.Size = new Size(230, 200);
             panelEasy.TabIndex = 2;
@@ -88,18 +81,18 @@
             // lblEasy
             // 
             lblEasy.AutoSize = true;
-            lblEasy.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblEasy.Location = new Point(70, 10);
+            lblEasy.Font = new Font("Stencil", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblEasy.Location = new Point(55, 11);
             lblEasy.Name = "lblEasy";
-            lblEasy.Size = new Size(97, 32);
+            lblEasy.Size = new Size(93, 24);
             lblEasy.TabIndex = 0;
             lblEasy.Text = "Einfach";
             // 
             // lblEasyInfo
             // 
             lblEasyInfo.AutoSize = true;
-            lblEasyInfo.Font = new Font("Segoe UI", 10F);
-            lblEasyInfo.Location = new Point(50, 60);
+            lblEasyInfo.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblEasyInfo.Location = new Point(21, 62);
             lblEasyInfo.Name = "lblEasyInfo";
             lblEasyInfo.Size = new Size(154, 23);
             lblEasyInfo.TabIndex = 1;
@@ -117,12 +110,13 @@
             // 
             // panelMedium
             // 
-            panelMedium.BackColor = Color.FromArgb(255, 250, 210);
+            panelMedium.BackColor = Color.PaleGoldenrod;
             panelMedium.BorderStyle = BorderStyle.FixedSingle;
             panelMedium.Controls.Add(lblMedium);
             panelMedium.Controls.Add(lblMediumInfo);
             panelMedium.Controls.Add(btnStartMedium);
-            panelMedium.Location = new Point(340, 180);
+            panelMedium.Font = new Font("Showcard Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            panelMedium.Location = new Point(340, 375);
             panelMedium.Name = "panelMedium";
             panelMedium.Size = new Size(230, 200);
             panelMedium.TabIndex = 3;
@@ -130,10 +124,10 @@
             // lblMedium
             // 
             lblMedium.AutoSize = true;
-            lblMedium.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblMedium.Font = new Font("Stencil", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblMedium.Location = new Point(80, 10);
             lblMedium.Name = "lblMedium";
-            lblMedium.Size = new Size(82, 32);
+            lblMedium.Size = new Size(81, 24);
             lblMedium.TabIndex = 0;
             lblMedium.Text = "Mittel";
             // 
@@ -159,12 +153,12 @@
             // 
             // panelHard
             // 
-            panelHard.BackColor = Color.FromArgb(255, 235, 235);
+            panelHard.BackColor = Color.OrangeRed;
             panelHard.BorderStyle = BorderStyle.FixedSingle;
             panelHard.Controls.Add(lblHard);
             panelHard.Controls.Add(lblHardInfo);
             panelHard.Controls.Add(btnStartHard);
-            panelHard.Location = new Point(610, 180);
+            panelHard.Location = new Point(610, 374);
             panelHard.Name = "panelHard";
             panelHard.Size = new Size(230, 200);
             panelHard.TabIndex = 4;
@@ -172,10 +166,10 @@
             // lblHard
             // 
             lblHard.AutoSize = true;
-            lblHard.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblHard.Font = new Font("Stencil", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblHard.Location = new Point(75, 10);
             lblHard.Name = "lblHard";
-            lblHard.Size = new Size(95, 32);
+            lblHard.Size = new Size(90, 24);
             lblHard.TabIndex = 0;
             lblHard.Text = "Schwer";
             // 
@@ -199,26 +193,40 @@
             btnStartHard.Text = "▶ Spiel starten";
             btnStartHard.Click += BtnStartHard_Click;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(-2, -2);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(904, 617);
+            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox1.TabIndex = 5;
+            pictureBox1.TabStop = false;
+            // 
             // FormMainMenu
             // 
             BackColor = Color.IndianRed;
-            ClientSize = new Size(900, 600);
-            Controls.Add(lblTitle);
+            ClientSize = new Size(900, 614);
             Controls.Add(lblSubtitle);
-            Controls.Add(panelEasy);
             Controls.Add(panelMedium);
             Controls.Add(panelHard);
+            Controls.Add(panelEasy);
+            Controls.Add(pictureBox1);
             Name = "FormMainMenu";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Memory Spiel – Hauptmenü";
+            Load += FormMainMenu_Load;
             panelEasy.ResumeLayout(false);
             panelEasy.PerformLayout();
             panelMedium.ResumeLayout(false);
             panelMedium.PerformLayout();
             panelHard.ResumeLayout(false);
             panelHard.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
+
+        private PictureBox pictureBox1;
     }
 }

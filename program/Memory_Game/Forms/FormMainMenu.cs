@@ -51,5 +51,15 @@ namespace Memory_Game.Forms
         {
 
         }
+
+        private void FormMainMenu_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblSubtitle_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
