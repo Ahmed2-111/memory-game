@@ -31,7 +31,6 @@
 
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMainMenu));
             lblSubtitle = new Label();
             panelEasy = new Panel();
             lblEasy = new Label();
@@ -46,10 +45,12 @@
             lblHardInfo = new Label();
             btnStartHard = new Button();
             pictureBox1 = new PictureBox();
+            pictureBox2 = new PictureBox();
             panelEasy.SuspendLayout();
             panelMedium.SuspendLayout();
             panelHard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
             // 
             // lblSubtitle
@@ -57,7 +58,7 @@
             lblSubtitle.AutoSize = true;
             lblSubtitle.BackColor = Color.Ivory;
             lblSubtitle.Font = new Font("Showcard Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblSubtitle.Location = new Point(121, 298);
+            lblSubtitle.Location = new Point(161, 305);
             lblSubtitle.Name = "lblSubtitle";
             lblSubtitle.Size = new Size(653, 26);
             lblSubtitle.TabIndex = 1;
@@ -195,7 +196,6 @@
             // 
             // pictureBox1
             // 
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
             pictureBox1.Location = new Point(-2, -2);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(904, 617);
@@ -203,14 +203,25 @@
             pictureBox1.TabIndex = 5;
             pictureBox1.TabStop = false;
             // 
+            // pictureBox2
+            // 
+            pictureBox2.Image = Properties.Resources.login_background_with_logo;
+            pictureBox2.Location = new Point(-2, -2);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(904, 626);
+            pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox2.TabIndex = 6;
+            pictureBox2.TabStop = false;
+            // 
             // FormMainMenu
             // 
             BackColor = Color.IndianRed;
-            ClientSize = new Size(900, 614);
-            Controls.Add(lblSubtitle);
-            Controls.Add(panelMedium);
+            ClientSize = new Size(900, 624);
             Controls.Add(panelHard);
+            Controls.Add(panelMedium);
             Controls.Add(panelEasy);
+            Controls.Add(lblSubtitle);
+            Controls.Add(pictureBox2);
             Controls.Add(pictureBox1);
             Name = "FormMainMenu";
             StartPosition = FormStartPosition.CenterScreen;
@@ -223,10 +234,12 @@
             panelHard.ResumeLayout(false);
             panelHard.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         private PictureBox pictureBox1;
+        private PictureBox pictureBox2;
     }
 }

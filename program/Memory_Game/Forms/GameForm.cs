@@ -112,7 +112,17 @@ namespace Memory_Game.Forms
         private void InitializeTopBar()
         {
             lblMode.Text = "Schwierigkeit: " + mode;
-            lblUser.Text = "Spieler: -";
+
+
+
+            if (isMultiplayer)
+            {
+                lblUser.Text = $"{player1} VS {player2}";
+            }
+            else
+            {
+                lblUser.Text = $"Spieler: {player1}";
+            }
             lblTimer.Text = "Zeit: 00:00";
             lblMoves.Text = "Züge: 0";
         }

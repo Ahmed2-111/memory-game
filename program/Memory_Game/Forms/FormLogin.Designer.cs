@@ -30,7 +30,6 @@
 
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormLogin));
             pictureBox1 = new PictureBox();
             rbSingleplayer = new RadioButton();
             rbMultiplayer = new RadioButton();
@@ -41,15 +40,16 @@
             lblPlayer1 = new Label();
             lblPlayer2 = new Label();
             panelBackground = new Panel();
-            button2 = new Button();
             button1 = new Button();
+            button2 = new Button();
+            pictureBox2 = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panelBackground.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
             // 
             // pictureBox1
             // 
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
             pictureBox1.Location = new Point(-1, -1);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(645, 510);
@@ -115,7 +115,7 @@
             // 
             btnStart.BackColor = Color.DarkTurquoise;
             btnStart.Font = new Font("Showcard Gothic", 9F, FontStyle.Bold);
-            btnStart.Location = new Point(138, 371);
+            btnStart.Location = new Point(138, 381);
             btnStart.Name = "btnStart";
             btnStart.Size = new Size(151, 49);
             btnStart.TabIndex = 4;
@@ -154,35 +154,22 @@
             // 
             panelBackground.BackColor = Color.Black;
             panelBackground.BorderStyle = BorderStyle.FixedSingle;
-            panelBackground.Controls.Add(button2);
             panelBackground.Controls.Add(button1);
-            panelBackground.Controls.Add(lblPlayer2);
-            panelBackground.Controls.Add(lblPlayer1);
-            panelBackground.Controls.Add(btnStart);
-            panelBackground.Controls.Add(txtPlayer2);
-            panelBackground.Controls.Add(txtPlayer1);
+            panelBackground.Controls.Add(button2);
             panelBackground.Controls.Add(btnContinue);
+            panelBackground.Controls.Add(btnStart);
             panelBackground.Controls.Add(rbMultiplayer);
             panelBackground.Controls.Add(rbSingleplayer);
+            panelBackground.Controls.Add(lblPlayer2);
+            panelBackground.Controls.Add(txtPlayer2);
+            panelBackground.Controls.Add(lblPlayer1);
+            panelBackground.Controls.Add(txtPlayer1);
+            panelBackground.Controls.Add(pictureBox2);
             panelBackground.Controls.Add(pictureBox1);
             panelBackground.Location = new Point(0, -1);
             panelBackground.Name = "panelBackground";
             panelBackground.Size = new Size(645, 510);
             panelBackground.TabIndex = 0;
-            // 
-            // button2
-            // 
-            button2.BackColor = Color.FromArgb(192, 0, 0);
-            button2.FlatAppearance.BorderSize = 0;
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.Font = new Font("Arial", 10F, FontStyle.Bold);
-            button2.Location = new Point(600, 5);
-            button2.Name = "button2";
-            button2.Size = new Size(35, 28);
-            button2.TabIndex = 0;
-            button2.Text = "X";
-            button2.UseVisualStyleBackColor = false;
-            button2.Click += button2_Click;
             // 
             // button1
             // 
@@ -198,6 +185,30 @@
             button1.UseVisualStyleBackColor = false;
             button1.Click += button1_Click;
             // 
+            // button2
+            // 
+            button2.BackColor = Color.FromArgb(192, 0, 0);
+            button2.FlatAppearance.BorderSize = 0;
+            button2.FlatStyle = FlatStyle.Flat;
+            button2.Font = new Font("Arial", 10F, FontStyle.Bold);
+            button2.Location = new Point(600, 5);
+            button2.Name = "button2";
+            button2.Size = new Size(35, 28);
+            button2.TabIndex = 0;
+            button2.Text = "X";
+            button2.UseVisualStyleBackColor = false;
+            button2.Click += button2_Click;
+            // 
+            // pictureBox2
+            // 
+            pictureBox2.Image = Properties.Resources.login_background_clear_bottom;
+            pictureBox2.Location = new Point(-1, -1);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(641, 510);
+            pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox2.TabIndex = 10;
+            pictureBox2.TabStop = false;
+            // 
             // FormLogin
             // 
             BackColor = Color.WhiteSmoke;
@@ -210,7 +221,10 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panelBackground.ResumeLayout(false);
             panelBackground.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ResumeLayout(false);
         }
+
+        private PictureBox pictureBox2;
     }
 }
