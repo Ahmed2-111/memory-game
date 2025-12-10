@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Memory_Game.Logic
 {
@@ -21,19 +20,37 @@ namespace Memory_Game.Logic
         {
             int pairCount = cardCount / 2;
 
-            // Bilder für Paare wählen
-            var selected = imageSet.Take(pairCount).ToList();
-            var duplicated = selected.Concat(selected).ToList();
+            // نضمن أن عدد الصور المتوفرة يكفي لعمل عدد الأزواج المطلوب
+            if (imageSet.Count < pairCount)
+                throw new Exception($"عدد الصور غير كافٍ! مطلوب {pairCount} صورة.");
 
-            // Shuffle
-            for (int i = duplicated.Count - 1; i > 0; i--)
+            // نختار الصور اللازمة فقط
+            var selectedImages = imageSet.Take(pairCount).ToList();
+
+            var cards = new List<Card>();
+
+            // لكل صورة ننشئ زوجين بنفس الـ ID
+            for (int id = 0; id < pairCount; id++)
             {
-                int j = rnd.Next(i + 1);
-                (duplicated[i], duplicated[j]) = (duplicated[j], duplicated[i]);
+                Image img = selectedImages[id];
+
+                cards.Add(new Card(id, img));
+                cards.Add(new Card(id, img));
             }
 
-            // In Card-Objekte umwandeln
-            return duplicated.Select(img => new Card(img)).ToList();
+            // خلط الكروت (Fisher–Yates shuffle)
+            Shuffle(cards);
+
+            return cards;
+        }
+
+        private void Shuffle(List<Card> list)
+        {
+            for (int i = list.Count - 1; i > 0; i--)
+            {
+                int j = rnd.Next(i + 1);
+                (list[i], list[j]) = (list[j], list[i]);
+            }
         }
     }
 }
