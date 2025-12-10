@@ -8,6 +8,7 @@ namespace Memory_Game.Forms
         private System.ComponentModel.IContainer components = null;
 
         private Panel pnlTop;
+        private Panel pnlBottom;
         private Label lblMode;
         private Label lblUser;
         private Label lblPlayerTurn;
@@ -30,55 +31,51 @@ namespace Memory_Game.Forms
         private void InitializeComponent()
         {
             pnlTop = new Panel();
-            btnBack = new Button();
+            lblUser = new Label();
             lblMoves = new Label();
             lblTimer = new Label();
-            lblUser = new Label();
             lblMode = new Label();
+            pnlBottom = new Panel();
+            btnBack = new Button();
             flpCards = new FlowLayoutPanel();
+            dateTimePicker1 = new DateTimePicker();
             lblPlayerTurn = new Label();
             lblP1 = new Label();
             lblP2 = new Label();
-            dateTimePicker1 = new DateTimePicker();
             pnlTop.SuspendLayout();
-            flpCards.SuspendLayout();
+            pnlBottom.SuspendLayout();
             SuspendLayout();
             // 
             // pnlTop
             // 
-            pnlTop.BackColor = Color.FromArgb(35, 35, 35);
+            pnlTop.BackColor = Color.DarkSlateGray;
             pnlTop.Controls.Add(lblUser);
-            pnlTop.Controls.Add(btnBack);
             pnlTop.Controls.Add(lblMoves);
             pnlTop.Controls.Add(lblTimer);
             pnlTop.Controls.Add(lblMode);
             pnlTop.Dock = DockStyle.Top;
             pnlTop.Location = new Point(0, 0);
             pnlTop.Name = "pnlTop";
-            pnlTop.Size = new Size(1029, 93);
+            pnlTop.Size = new Size(1021, 113);
             pnlTop.TabIndex = 0;
             // 
-            // btnBack
+            // lblUser
             // 
-            btnBack.BackColor = Color.FromArgb(60, 60, 60);
-            btnBack.FlatAppearance.BorderSize = 0;
-            btnBack.FlatStyle = FlatStyle.Flat;
-            btnBack.Font = new Font("Segoe UI", 10F);
-            btnBack.ForeColor = Color.White;
-            btnBack.Location = new Point(891, 24);
-            btnBack.Name = "btnBack";
-            btnBack.Size = new Size(103, 43);
-            btnBack.TabIndex = 4;
-            btnBack.Text = "Zurück";
-            btnBack.UseVisualStyleBackColor = false;
-            btnBack.Click += btnBack_Click;
+            lblUser.AutoSize = true;
+            lblUser.Font = new Font("Segoe UI", 12F);
+            lblUser.ForeColor = Color.White;
+            lblUser.Location = new Point(269, 31);
+            lblUser.Name = "lblUser";
+            lblUser.Size = new Size(89, 28);
+            lblUser.TabIndex = 1;
+            lblUser.Text = "Spieler: -";
             // 
             // lblMoves
             // 
             lblMoves.AutoSize = true;
             lblMoves.Font = new Font("Segoe UI", 12F);
             lblMoves.ForeColor = Color.White;
-            lblMoves.Location = new Point(617, 31);
+            lblMoves.Location = new Point(663, 31);
             lblMoves.Name = "lblMoves";
             lblMoves.Size = new Size(76, 28);
             lblMoves.TabIndex = 3;
@@ -89,22 +86,11 @@ namespace Memory_Game.Forms
             lblTimer.AutoSize = true;
             lblTimer.Font = new Font("Segoe UI", 12F);
             lblTimer.ForeColor = Color.White;
-            lblTimer.Location = new Point(423, 31);
+            lblTimer.Location = new Point(455, 31);
             lblTimer.Name = "lblTimer";
             lblTimer.Size = new Size(102, 28);
             lblTimer.TabIndex = 2;
             lblTimer.Text = "Zeit: 00:00";
-            // 
-            // lblUser
-            // 
-            lblUser.AutoSize = true;
-            lblUser.Font = new Font("Segoe UI", 12F);
-            lblUser.ForeColor = Color.White;
-            lblUser.Location = new Point(186, 31);
-            lblUser.Name = "lblUser";
-            lblUser.Size = new Size(89, 28);
-            lblUser.TabIndex = 1;
-            lblUser.Text = "Spieler: -";
             // 
             // lblMode
             // 
@@ -117,16 +103,47 @@ namespace Memory_Game.Forms
             lblMode.TabIndex = 0;
             lblMode.Text = "Modus: -";
             // 
+            // pnlBottom
+            // 
+            pnlBottom.BackColor = Color.DarkSlateGray;
+            pnlBottom.Controls.Add(btnBack);
+            pnlBottom.Dock = DockStyle.Bottom;
+            pnlBottom.Location = new Point(0, 782);
+            pnlBottom.Name = "pnlBottom";
+            pnlBottom.Size = new Size(1021, 85);
+            pnlBottom.TabIndex = 1;
+            // 
+            // btnBack
+            // 
+            btnBack.BackColor = Color.FromArgb(192, 0, 0);
+            btnBack.FlatAppearance.BorderSize = 0;
+            btnBack.FlatStyle = FlatStyle.Flat;
+            btnBack.Font = new Font("Segoe UI", 10F);
+            btnBack.ForeColor = Color.White;
+            btnBack.Location = new Point(20, 20);
+            btnBack.Name = "btnBack";
+            btnBack.Size = new Size(103, 43);
+            btnBack.TabIndex = 4;
+            btnBack.Text = "Zurück";
+            btnBack.UseVisualStyleBackColor = false;
+            btnBack.Click += btnBack_Click;
+            // 
             // flpCards
             // 
-            flpCards.BackColor = Color.FromArgb(30, 30, 30);
-            flpCards.Controls.Add(dateTimePicker1);
+            flpCards.BackColor = Color.DarkSlateGray;
             flpCards.Dock = DockStyle.Fill;
-            flpCards.Location = new Point(0, 93);
+            flpCards.Location = new Point(0, 113);
             flpCards.Name = "flpCards";
-            flpCards.Padding = new Padding(11, 13, 11, 13);
-            flpCards.Size = new Size(1029, 774);
-            flpCards.TabIndex = 1;
+            flpCards.Padding = new Padding(20);
+            flpCards.Size = new Size(1021, 669);
+            flpCards.TabIndex = 0;
+            // 
+            // dateTimePicker1
+            // 
+            dateTimePicker1.Location = new Point(14, 16);
+            dateTimePicker1.Name = "dateTimePicker1";
+            dateTimePicker1.Size = new Size(250, 27);
+            dateTimePicker1.TabIndex = 0;
             // 
             // lblPlayerTurn
             // 
@@ -152,32 +169,27 @@ namespace Memory_Game.Forms
             lblP2.TabIndex = 4;
             lblP2.Text = "Punkte P2: 0";
             // 
-            // dateTimePicker1
-            // 
-            dateTimePicker1.Location = new Point(14, 16);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(250, 27);
-            dateTimePicker1.TabIndex = 0;
-            // 
             // GameForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(25, 25, 25);
-            ClientSize = new Size(1029, 867);
+            BackgroundImageLayout = ImageLayout.None;
+            ClientSize = new Size(1021, 867);
             Controls.Add(flpCards);
+            Controls.Add(pnlBottom);
             Controls.Add(pnlTop);
             Controls.Add(lblPlayerTurn);
             Controls.Add(lblP1);
             Controls.Add(lblP2);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
+            FormBorderStyle = FormBorderStyle.None;
             MaximizeBox = false;
             Name = "GameForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Memory Game";
             pnlTop.ResumeLayout(false);
             pnlTop.PerformLayout();
-            flpCards.ResumeLayout(false);
+            pnlBottom.ResumeLayout(false);
             ResumeLayout(false);
         }
 
