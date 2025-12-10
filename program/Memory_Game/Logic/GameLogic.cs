@@ -21,7 +21,7 @@ namespace Memory_Game.Logic
         private Card firstCard;
         private Card secondCard;
 
-        // يمنع اللاعب من فتح كروت أثناء انتظار الخطأ
+        
         public bool IsBusy { get; private set; } = false;
 
         public bool TwoCardsOpened => firstCard != null && secondCard != null;
@@ -50,15 +50,13 @@ namespace Memory_Game.Logic
         }
 
 
-        /// <summary>
-        /// يتم استدعاؤها من واجهة UI عندما يضغط اللاعب على كرت.
-        /// </summary>
+      
         public bool TryFlipCard(int index, out bool isMatch, out bool isComplete)
         {
             isMatch = false;
             isComplete = false;
 
-            // لا نسمح بفتح كروت أثناء فحص زوج خاطئ
+            
             if (IsBusy)
                 return false;
 
@@ -69,21 +67,21 @@ namespace Memory_Game.Logic
 
             clicked.IsRevealed = true;
 
-            // الكرت الأول
+          
             if (firstCard == null)
             {
                 firstCard = clicked;
                 return true;
             }
 
-            // الكرت الثاني
+          
             secondCard = clicked;
             Moves++;
 
-            // نمنع ضغطات إضافية حتى يتقرر إذا كان صحيح أم خطأ
+           
             IsBusy = true;
 
-            // هل هما متطابقان؟
+           
             bool match = firstCard.Id == secondCard.Id;
             isMatch = match;
 
@@ -92,11 +90,10 @@ namespace Memory_Game.Logic
                 firstCard.IsMatched = true;
                 secondCard.IsMatched = true;
 
-                // تسجيل النقاط في حالة Multiplayer
                 if (IsMultiplayer)
                     AddPoint();
 
-                // نرجّع الحالة للوضع الطبيعي
+               
                 ClearOpenedCards();
                 IsBusy = false;
 
@@ -107,9 +104,7 @@ namespace Memory_Game.Logic
         }
 
 
-        /// <summary>
-        /// تستدعيها الواجهة بعد انتهاء Timer في حالة الخطأ.
-        /// </summary>
+      
         public void ResetFailedPair()
         {
             if (firstCard != null) firstCard.IsRevealed = false;
@@ -142,9 +137,7 @@ namespace Memory_Game.Logic
         }
 
 
-        /// <summary>
-        /// تستعملها الواجهة لتسجيل وقت اللعب النهائي.
-        /// </summary>
+       
         public void SetElapsedTime(int seconds)
         {
             TotalTimeSeconds = seconds;

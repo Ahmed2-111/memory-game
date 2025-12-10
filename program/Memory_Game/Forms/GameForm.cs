@@ -220,7 +220,7 @@ namespace Memory_Game.Forms
         private void GameTimer_Tick(object sender, EventArgs e)
         {
             if (logic.Board.Cards.TrueForAll(c => c.IsMatched))
-                return;  // ← يمنع العد نهائياً
+                return;  
 
             elapsedSeconds++;
 
@@ -236,13 +236,13 @@ namespace Memory_Game.Forms
         // -----------------------------
         private void EndGame()
         {
-            // ⛔ وقف الوقت فوراً
+           
             gameTimer.Stop();
             gameTimer.Enabled = false;
 
             logic.SetElapsedTime(elapsedSeconds);
 
-            // 🔒 منع اللعب بعد الفوز
+            
             foreach (Control c in flpCards.Controls)
                 c.Enabled = false;
 

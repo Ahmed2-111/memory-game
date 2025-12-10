@@ -20,16 +20,16 @@ namespace Memory_Game.Logic
         {
             int pairCount = cardCount / 2;
 
-            // نضمن أن عدد الصور المتوفرة يكفي لعمل عدد الأزواج المطلوب
+            
             if (imageSet.Count < pairCount)
-                throw new Exception($"عدد الصور غير كافٍ! مطلوب {pairCount} صورة.");
+                throw new Exception($"nicht genug {pairCount} .");
 
-            // نختار الصور اللازمة فقط
+           
             var selectedImages = imageSet.Take(pairCount).ToList();
 
             var cards = new List<Card>();
 
-            // لكل صورة ننشئ زوجين بنفس الـ ID
+           
             for (int id = 0; id < pairCount; id++)
             {
                 Image img = selectedImages[id];
@@ -38,7 +38,7 @@ namespace Memory_Game.Logic
                 cards.Add(new Card(id, img));
             }
 
-            // خلط الكروت (Fisher–Yates shuffle)
+            //  Karte mischen (Fisher–Yates shuffle)
             Shuffle(cards);
 
             return cards;
