@@ -282,6 +282,8 @@ namespace Memory_Game.Forms
                     $"Züge: {entry.Moves}\n" +
                     $"Modus: {entry.Mode}"
                 );
+                this.Hide();
+                new HighscoreForm().Show();
             }
         }
 
