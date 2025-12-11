@@ -21,7 +21,7 @@ namespace Memory_Game.Logic
         private Card firstCard;
         private Card secondCard;
 
-        
+        // Verhindert, dass der Spieler weitere Karten öffnet, während auf das Zurückdrehen eines falschen Paars gewartet wird
         public bool IsBusy { get; private set; } = false;
 
         public bool TwoCardsOpened => firstCard != null && secondCard != null;
@@ -49,14 +49,15 @@ namespace Memory_Game.Logic
             };
         }
 
-
-      
+        /// <summary>
+        /// Wird von der Benutzeroberfläche aufgerufen, wenn der Spieler auf eine Karte klickt.
+        /// </summary>
         public bool TryFlipCard(int index, out bool isMatch, out bool isComplete)
         {
             isMatch = false;
             isComplete = false;
 
-            
+            // Während ein fehlerhaftes Paar geprüft wird, dürfen keine weiteren Karten geöffnet werden
             if (IsBusy)
                 return false;
 
@@ -67,21 +68,21 @@ namespace Memory_Game.Logic
 
             clicked.IsRevealed = true;
 
-          
+            // Erste Karte
             if (firstCard == null)
             {
                 firstCard = clicked;
                 return true;
             }
 
-          
+            // Zweite Karte
             secondCard = clicked;
             Moves++;
 
-           
+            // Weitere Klicks blockieren, bis feststeht, ob das Paar richtig oder falsch ist
             IsBusy = true;
 
-           
+            // Wurde ein passendes Paar gefunden?
             bool match = firstCard.Id == secondCard.Id;
             isMatch = match;
 
@@ -90,10 +91,11 @@ namespace Memory_Game.Logic
                 firstCard.IsMatched = true;
                 secondCard.IsMatched = true;
 
+                // Punktevergabe im Multiplayer-Modus
                 if (IsMultiplayer)
                     AddPoint();
 
-               
+                // Zustand zurücksetzen
                 ClearOpenedCards();
                 IsBusy = false;
 
@@ -103,8 +105,9 @@ namespace Memory_Game.Logic
             return true;
         }
 
-
-      
+        /// <summary>
+        /// Wird nach Ablauf des Timers aufgerufen, wenn das Paar falsch war.
+        /// </summary>
         public void ResetFailedPair()
         {
             if (firstCard != null) firstCard.IsRevealed = false;
@@ -114,13 +117,11 @@ namespace Memory_Game.Logic
             IsBusy = false;
         }
 
-
         private void ClearOpenedCards()
         {
             firstCard = null;
             secondCard = null;
         }
-
 
         private void AddPoint()
         {
@@ -130,14 +131,14 @@ namespace Memory_Game.Logic
                 Player2Points++;
         }
 
-
         public void SwitchPlayer()
         {
             CurrentPlayer = (CurrentPlayer == 1) ? 2 : 1;
         }
 
-
-       
+        /// <summary>
+        /// Wird von der Oberfläche genutzt, um die endgültige Spielzeit zu speichern.
+        /// </summary>
         public void SetElapsedTime(int seconds)
         {
             TotalTimeSeconds = seconds;
