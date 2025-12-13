@@ -2,56 +2,86 @@
 {
     partial class HighscoreForm
     {
-       
+        private System.ComponentModel.IContainer components = null;
 
-       private Label lblTitle;
+        private Label lblTitle;
         private ListView lvHighscores;
         private Button btnBack;
 
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+                components.Dispose();
+            base.Dispose(disposing);
+        }
+
         private void InitializeComponent()
         {
-            lblTitle = new Label();
-            lvHighscores = new ListView();
-            btnBack = new Button();
+            this.lblTitle = new Label();
+            this.lvHighscores = new ListView();
+            this.btnBack = new Button();
 
-            SuspendLayout();
+            this.SuspendLayout();
 
-            // Title
-            lblTitle.Text = "Highscores";
-            lblTitle.Font = new Font("Segoe UI", 22, FontStyle.Bold);
-            lblTitle.ForeColor = Color.White;
-            lblTitle.Location = new Point(30, 20);
-            lblTitle.AutoSize = true;
+            // 
+            // lblTitle
+            // 
+            this.lblTitle.AutoSize = true;
+            this.lblTitle.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            this.lblTitle.ForeColor = Color.White;
+            this.lblTitle.Location = new Point(30, 20);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new Size(214, 50);
+            this.lblTitle.Text = "Highscores";
 
-            // Highscore List
-            lvHighscores.Location = new Point(30, 80);
-            lvHighscores.Size = new Size(520, 350);
-            lvHighscores.View = View.Details;
-            lvHighscores.Columns.Add("Spieler", 150);
-            lvHighscores.Columns.Add("Modus", 100);
-            lvHighscores.Columns.Add("Zeit", 100);
-            lvHighscores.Columns.Add("Züge", 100);
-            lvHighscores.FullRowSelect = true;
+            // 
+            // lvHighscores
+            // 
+            this.lvHighscores.BackColor = Color.White;
+            this.lvHighscores.FullRowSelect = true;
+            this.lvHighscores.GridLines = true;
+            this.lvHighscores.HeaderStyle = ColumnHeaderStyle.Nonclickable;
+            this.lvHighscores.Location = new Point(60, 93);
+            this.lvHighscores.Name = "lvHighscores";
+            this.lvHighscores.Size = new Size(532, 350);
+            this.lvHighscores.View = View.Details;
 
-            // Back Button
-            btnBack.Text = "Zurück";
-            btnBack.Font = new Font("Segoe UI", 10);
-            btnBack.BackColor = Color.Gray;
-            btnBack.ForeColor = Color.White;
-            btnBack.Location = new Point(30, 450);
-            btnBack.Size = new Size(120, 40);
-            btnBack.Click += btnBack_Click;
+            //  SPALTEN 
+            this.lvHighscores.Columns.Add("Spieler", 120);
+            this.lvHighscores.Columns.Add("Modus", 100);
+            this.lvHighscores.Columns.Add("Zeit", 90);
+            this.lvHighscores.Columns.Add("Züge", 90);
+            this.lvHighscores.Columns.Add("Punkte", 90);
 
-            // Form
+            // 
+            // btnBack
+            // 
+            this.btnBack.BackColor = Color.Firebrick;
+            this.btnBack.FlatStyle = FlatStyle.Flat;
+            this.btnBack.Font = new Font("Segoe UI", 10F);
+            this.btnBack.ForeColor = Color.White;
+            this.btnBack.Location = new Point(12, 468);
+            this.btnBack.Name = "btnBack";
+            this.btnBack.Size = new Size(120, 40);
+            this.btnBack.Text = "Zurück";
+            this.btnBack.UseVisualStyleBackColor = false;
+            this.btnBack.Click += new EventHandler(this.btnBack_Click);
+
+            // 
+            // HighscoreForm
+            // 
+            this.BackColor = Color.DarkSlateGray;
+            this.ClientSize = new Size(649, 532);
+            this.Controls.Add(this.lblTitle);
+            this.Controls.Add(this.lvHighscores);
+            this.Controls.Add(this.btnBack);
+            this.FormBorderStyle = FormBorderStyle.None;
+            this.Name = "HighscoreForm";
+            this.StartPosition = FormStartPosition.CenterScreen;
             this.Text = "Highscores";
-            this.BackColor = Color.FromArgb(25, 25, 25);
-            this.ClientSize = new Size(600, 520);
-            this.Controls.Add(lblTitle);
-            this.Controls.Add(lvHighscores);
-            this.Controls.Add(btnBack);
 
-            ResumeLayout(false);
-            PerformLayout();
-         }
+            this.ResumeLayout(false);
+            this.PerformLayout();
+        }
     }
 }

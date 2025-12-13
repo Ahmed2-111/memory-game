@@ -2,21 +2,19 @@
 {
     public class GameSettings
     {
-        public string Mode { get; set; }          
-                
-        public int PairCount { get; set; }        
+        public string Mode { get; set; }
 
+        public int CardCount { get; set; }    
+        public int PairCount => CardCount / 2;
         public GameSettings(string mode)
         {
             Mode = mode;
-            
 
-            
-            PairCount = mode switch
+            CardCount = mode switch
             {
-                "Einfach" => 12,
-                "Mittel" => 24,
-                "Schwer" => 36,
+                "Einfach" => 12,  
+                "Mittel" => 16,   
+                "Schwer" => 20, 
                 _ => 12
             };
         }

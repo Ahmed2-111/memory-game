@@ -15,7 +15,20 @@ namespace Memory_Game.Logic
 
     public static class HighscoreManager
     {
-        private static readonly string filePath = "highscores.json";
+        private static readonly string filePath =
+       Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "MemoryGame", "highscores.json");
+
+
+        static HighscoreManager()
+        {
+            string dir = Path.GetDirectoryName(filePath);
+            if (!Directory.Exists(dir))
+                Directory.CreateDirectory(dir);
+        }
+
+
+
 
         public static void SaveHighscore(HighscoreEntry entry)
         {
