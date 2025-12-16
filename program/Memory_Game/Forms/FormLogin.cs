@@ -12,11 +12,13 @@ namespace Memory_Game.Forms
 {
     public partial class FormLogin : Form
     {
+        // Konstruktor des Login-Forms
         public FormLogin()
         {
             InitializeComponent();
 
-            // Textboxen verstecken
+            // UI-Elemente zu Beginn ausblenden
+            // (werden erst nach Auswahl des Spielmodus angezeigt)
             lblPlayer1.Visible = false;
             txtPlayer1.Visible = false;
 
@@ -26,34 +28,39 @@ namespace Memory_Game.Forms
             btnStart.Visible = false;
         }
 
+        // Beenden-Button (schließt das Fenster)
         private void button2_Click(object sender, EventArgs e)
         {
             this.Close();
         }
 
-        //  MINIMIZE BUTTON FUNKTION
+        // Minimieren-Button
         private void button1_Click(object sender, EventArgs e)
         {
             this.WindowState = FormWindowState.Minimized;
         }
 
+        // Weiter-Button: prüft den gewählten Spielmodus
+        // und zeigt die passenden Eingabefelder an
         private void btnContinue_Click(object sender, EventArgs e)
         {
-            // Einzelspieler ausgewählt
+            // Einzelspieler-Modus
             if (rbSingleplayer.Checked)
             {
+                // Spieler 1 anzeigen
                 lblPlayer1.Visible = true;
                 txtPlayer1.Visible = true;
 
-                // Spieler 2 bleibt ausgeblendet
+                // Spieler 2 bleibt verborgen
                 lblPlayer2.Visible = false;
                 txtPlayer2.Visible = false;
 
                 btnStart.Visible = true;
             }
-            // Mehrspieler ausgewählt
+            // Mehrspieler-Modus
             else if (rbMultiplayer.Checked)
             {
+                // Beide Spielernamen anzeigen
                 lblPlayer1.Visible = true;
                 txtPlayer1.Visible = true;
 
@@ -62,39 +69,44 @@ namespace Memory_Game.Forms
 
                 btnStart.Visible = true;
             }
+            // Kein Modus ausgewählt
             else
             {
                 MessageBox.Show("Bitte wähle einen Spielmodus aus!");
             }
         }
 
-
-
-
-       
-
-
-
+        // Start-Button: öffnet das Hauptmenü
+        // und übergibt die Spielerinformationen
         private void btnstart_Click(object sender, EventArgs e)
         {
+            // Einzelspieler starten
             if (rbSingleplayer.Checked)
             {
-                FormMainMenu menu = new FormMainMenu(false, txtPlayer1.Text.Trim(), null);
+                FormMainMenu menu = new FormMainMenu(
+                    false,                      // kein Multiplayer
+                    txtPlayer1.Text.Trim(),     // Name Spieler 1
+                    null                         // kein Spieler 2
+                );
+
                 menu.Show();
                 this.Hide();
                 return;
             }
 
+            // Mehrspieler starten
             if (rbMultiplayer.Checked)
             {
-                FormMainMenu menu = new FormMainMenu(true, txtPlayer1.Text.Trim(), txtPlayer2.Text.Trim());
+                FormMainMenu menu = new FormMainMenu(
+                    true,                       // Multiplayer aktiv
+                    txtPlayer1.Text.Trim(),     // Name Spieler 1
+                    txtPlayer2.Text.Trim()      // Name Spieler 2
+                );
+
                 menu.Show();
                 this.Hide();
                 return;
             }
-
         }
-
-       
     }
 }
