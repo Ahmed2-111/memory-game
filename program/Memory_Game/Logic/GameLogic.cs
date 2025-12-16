@@ -1,121 +1,192 @@
-﻿using System;
+﻿using Memory_Game.Logic;
+using System;
+
+// Für Listen 
 using System.Collections.Generic;
+
+// Für Bilder der Karten
 using System.Drawing;
 using System.Linq;
 
 namespace Memory_Game.Logic
 {
+    // Diese Klasse enthält die komplette Spiellogik
     public class GameLogic
     {
+        // Gibt an, ob das Spiel im Multiplayer-Modus läuft
         public bool IsMultiplayer { get; }
+
+        // Speichert den aktuellen Spielmodus (Einfach, Mittel, Schwer)
         public string Mode { get; }
 
+        // Aktueller Spieler (1 oder 2)
         public int CurrentPlayer { get; private set; } = 1;
+
+        // Punkte von Spieler 1
         public int Player1Points { get; private set; }
+
+        // Punkte von Spieler 2
         public int Player2Points { get; private set; }
 
+        // Enthält das Spielfeld mit allen Karten
         public Board Board { get; private set; }
+
+        // Zählt die Anzahl der Züge
+        // EIN Zug = zwei aufgedeckte Karten
         public int Moves { get; private set; }
-        public int TotalTimeSeconds { get; private set; }
 
-        private Card firstCard;
-        private Card secondCard;
+        // Speichert die gesamte Spielzeit in Sekunden
+        // (wichtig für Highscore)
+        public int ElapsedTimeSeconds { get; private set; }
 
-        // Verhindert, dass der Spieler weitere Karten öffnet, während auf das Zurückdrehen eines falschen Paars gewartet wird
+        // Erste aufgedeckte Karte (kann leer sein → null)
+        private Card? firstCard;
+
+        // Zweite aufgedeckte Karte (kann leer sein → null)
+        private Card? secondCard;
+
+        // Blockiert Eingaben, während Karten zurückgedreht werden
         public bool IsBusy { get; private set; } = false;
 
-        public bool TwoCardsOpened => firstCard != null && secondCard != null;
+        // Gibt zurück, ob gerade zwei Karten offen sind
+        public bool TwoCardsOpened =>
+            firstCard != null && secondCard != null;
 
 
-        public GameLogic(string mode, Dictionary<string, List<Image>> imageSets, bool isMultiplayer)
+
+        public GameLogic(
+            string mode,
+            Dictionary<string, List<Image>> imageSets,
+            bool isMultiplayer)
         {
+            // Sicherheitsprüfung:
+            // Falls kein Bildset existiert → Fehler werfen
+            if (imageSets == null || !imageSets.ContainsKey(mode))
+                throw new ArgumentException(
+                    "Ungültiger Spielmodus oder Bildset fehlt");
+
+            // Modus speichern
             Mode = mode;
+
+            // Multiplayer-Status speichern
             IsMultiplayer = isMultiplayer;
 
+            // Anzahl der Karten anhand des Modus bestimmen
             int cardCount = GetCardCount(mode);
+
+            // Passende Bilder für den Modus holen
             var selectedSet = imageSets[mode];
 
+            // Neues Spielfeld erzeugen
             Board = new Board(selectedSet, cardCount);
         }
+
+
+        // ERMITTELT DIE ANZAHL DER KARTEN
 
         private int GetCardCount(string mode)
         {
             return mode switch
             {
-                "Einfach" => 12,
-                "Mittel" => 16,
-                "Schwer" => 20,
-                _ => 12,
+                "Einfach" => 12,  // 6 Paare
+                "Mittel" => 16,  // 8 Paare
+                "Schwer" => 20,  // 10 Paare
+                _ => 12
             };
         }
 
-        /// <summary>
-        /// Wird von der Benutzeroberfläche aufgerufen, wenn der Spieler auf eine Karte klickt.
-        /// </summary>
-        public bool TryFlipCard(int index, out bool isMatch, out bool isComplete)
+
+        // KARTE AUFDECKEN
+        public bool TryFlipCard(
+            int index,
+            out bool isMatch,
+            out bool isComplete)
         {
+            // Standardwerte setzen
             isMatch = false;
             isComplete = false;
 
-            // Während ein fehlerhaftes Paar geprüft wird, dürfen keine weiteren Karten geöffnet werden
+            // Während Animationen keine Eingaben erlauben
             if (IsBusy)
                 return false;
 
+            // Karte anhand des Index holen
             Card clicked = Board.Cards[index];
 
+            // Bereits offene oder gefundene Karten ignorieren
             if (clicked.IsRevealed || clicked.IsMatched)
                 return false;
 
+            // Karte aufdecken
             clicked.IsRevealed = true;
 
-            // Erste Karte
+
+            // erste Karte
             if (firstCard == null)
             {
                 firstCard = clicked;
                 return true;
             }
 
-            // Zweite Karte
+
+
+            // zwei kart
             secondCard = clicked;
+
+            // Ein Zug besteht aus zwei Karten
             Moves++;
 
-            // Weitere Klicks blockieren, bis feststeht, ob das Paar richtig oder falsch ist
+            // Weitere Klicks blockieren
             IsBusy = true;
 
-            // Wurde ein passendes Paar gefunden?
+            // Prüfen, ob die Karten gleich sind
             bool match = firstCard.Id == secondCard.Id;
             isMatch = match;
 
             if (match)
             {
+                // Karten als gefunden markieren
                 firstCard.IsMatched = true;
                 secondCard.IsMatched = true;
 
-                // Punktevergabe im Multiplayer-Modus
+                // Punkte nur im Multiplayer vergeben
                 if (IsMultiplayer)
                     AddPoint();
 
-                // Zustand zurücksetzen
+                // Karten zurücksetzen
                 ClearOpenedCards();
+
+                // Eingaben wieder erlauben
                 IsBusy = false;
 
+                // Prüfen, ob alle Karten gefunden wurden
                 isComplete = Board.Cards.All(c => c.IsMatched);
             }
 
             return true;
         }
 
-        /// <summary>
-        /// Wird nach Ablauf des Timers aufgerufen, wenn das Paar falsch war.
-        /// </summary>
+
+        // Falscch paar zurückgeben
         public void ResetFailedPair()
         {
-            if (firstCard != null) firstCard.IsRevealed = false;
-            if (secondCard != null) secondCard.IsRevealed = false;
+            // Erste Karte wieder verdecken
+            if (firstCard != null)
+                firstCard.IsRevealed = false;
 
+            // Zweite Karte wieder verdecken
+            if (secondCard != null)
+                secondCard.IsRevealed = false;
+
+            // Karten zurücksetzen
             ClearOpenedCards();
+
+            // Eingaben wieder erlauben
             IsBusy = false;
         }
+
+
+        // Hilfs method
 
         private void ClearOpenedCards()
         {
@@ -131,17 +202,18 @@ namespace Memory_Game.Logic
                 Player2Points++;
         }
 
+        // Spieler wechseln 
         public void SwitchPlayer()
         {
             CurrentPlayer = (CurrentPlayer == 1) ? 2 : 1;
         }
 
-        /// <summary>
-        /// Wird von der Oberfläche genutzt, um die endgültige Spielzeit zu speichern.
-        /// </summary>
+
+        // Spiezeit Speicher (für Highscore)
+
         public void SetElapsedTime(int seconds)
         {
-            TotalTimeSeconds = seconds;
+            ElapsedTimeSeconds = seconds;
         }
     }
 }
