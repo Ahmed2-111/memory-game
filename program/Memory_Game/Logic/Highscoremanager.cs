@@ -1,56 +1,52 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Text.Json;
+﻿using Memory_Game.Data;
+using Memory_Gme.Logic;
 
-namespace Memory_Game.Logic
+
+namespace Memory_Game.Data
 {
-    public class HighscoreEntry
-    {
-        public string Player { get; set; }
-        public int TimeSeconds { get; set; }
-        public int Moves { get; set; }
-        public string Mode { get; set; }
-    }
-
+    // Diese Klasse ist STATIC,
+    // weil wir keinen Zustand speichern müssen
+    // und sie überall im Projekt leicht aufrufbar sein soll
     public static class HighscoreManager
     {
-        private static readonly string filePath =
-       Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "MemoryGame", "highscores.json");
+        // Zentrale Datenbank-Instanz
+        // Wird genau EINMAL erstellt und wiederverwendet
+        private static readonly LocalDatabaseService _db =
+            new LocalDatabaseService();
 
 
-        static HighscoreManager()
+        // SPEICHERT EINEN HIGHSCORE IN DER DATENBANK
+
+        public static void SaveHighscore(
+            string playerName,            // Name des Spielers
+            int timeSeconds,              // Spielzeit in Sekunden
+            int moves,                   // Anzahl der Züge
+            string gameMode              // Spielmodus (Einfach/Mittel/Schwer)
+        )
         {
-            string dir = Path.GetDirectoryName(filePath);
-            if (!Directory.Exists(dir))
-                Directory.CreateDirectory(dir);
+
+            // Neues Highscore-Objekt erstellen
+            var score = new Highscore
+            {
+                PlayerName = playerName,      // Spielername setzen
+                TimeSeconds = timeSeconds,    // Zeit setzen
+                Moves = moves,                // Züge setzen
+                GameMode = gameMode,          // Modus setzen
+                PlayedAt = DateTime.Now       // Aktuelles Datum/Zeit
+            };
+
+
+            // Übergibt das Objekt an den Datenbank-Service,
+            _db.SaveHighscore(score);
         }
 
 
-
-
-        public static void SaveHighscore(HighscoreEntry entry)
+        // Lädt ALLE HIGHSCORES AUS DER DATENBANK
+        public static List<Highscore> LoadHighscores()
         {
-            List<HighscoreEntry> list = LoadHighscores();
-            list.Add(entry);
-
-            string json = JsonSerializer.Serialize(
-                list,
-                new JsonSerializerOptions { WriteIndented = true }
-            );
-
-            File.WriteAllText(filePath, json);
-        }
-
-        public static List<HighscoreEntry> LoadHighscores()
-        {
-            if (!File.Exists(filePath))
-                return new List<HighscoreEntry>();
-
-            string json = File.ReadAllText(filePath);
-            return JsonSerializer.Deserialize<List<HighscoreEntry>>(json);
+            // Holt alle Highscores aus der Datenbank
+            // und gibt sie als Liste zurück
+            return _db.LoadHighscores();
         }
     }
 }
-
