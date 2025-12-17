@@ -1,5 +1,5 @@
-﻿using Memory_Game.Data;
-using Memory_Gme.Logic;
+﻿
+using Memory_Game.Data;
 
 
 namespace Memory_Game.Data
@@ -14,9 +14,9 @@ namespace Memory_Game.Data
         private static readonly LocalDatabaseService _db =
             new LocalDatabaseService();
 
-
+        
         // SPEICHERT EINEN HIGHSCORE IN DER DATENBANK
-
+        
         public static void SaveHighscore(
             string playerName,            // Name des Spielers
             int timeSeconds,              // Spielzeit in Sekunden
@@ -24,7 +24,7 @@ namespace Memory_Game.Data
             string gameMode              // Spielmodus (Einfach/Mittel/Schwer)
         )
         {
-
+           
             // Neues Highscore-Objekt erstellen
             var score = new Highscore
             {
@@ -35,7 +35,7 @@ namespace Memory_Game.Data
                 PlayedAt = DateTime.Now       // Aktuelles Datum/Zeit
             };
 
-
+           
             // Übergibt das Objekt an den Datenbank-Service,
             _db.SaveHighscore(score);
         }

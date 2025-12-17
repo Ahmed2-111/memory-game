@@ -81,9 +81,9 @@ namespace Memory_Game.Logic
             Board = new Board(selectedSet, cardCount);
         }
 
-
+       
         // ERMITTELT DIE ANZAHL DER KARTEN
-
+       
         private int GetCardCount(string mode)
         {
             return mode switch
@@ -95,7 +95,7 @@ namespace Memory_Game.Logic
             };
         }
 
-
+        
         // KARTE AUFDECKEN
         public bool TryFlipCard(
             int index,
@@ -166,7 +166,7 @@ namespace Memory_Game.Logic
             return true;
         }
 
-
+        
         // Falscch paar zurückgeben
         public void ResetFailedPair()
         {
@@ -185,9 +185,9 @@ namespace Memory_Game.Logic
             IsBusy = false;
         }
 
-
+        
         // Hilfs method
-
+       
         private void ClearOpenedCards()
         {
             firstCard = null;
@@ -208,9 +208,9 @@ namespace Memory_Game.Logic
             CurrentPlayer = (CurrentPlayer == 1) ? 2 : 1;
         }
 
-
+        
         // Spiezeit Speicher (für Highscore)
-
+        
         public void SetElapsedTime(int seconds)
         {
             ElapsedTimeSeconds = seconds;
