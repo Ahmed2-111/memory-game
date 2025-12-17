@@ -87,7 +87,7 @@
             // 
             btnContinue.BackColor = Color.DarkTurquoise;
             btnContinue.Font = new Font("Showcard Gothic", 10.2F, FontStyle.Bold);
-            btnContinue.Location = new Point(342, 386);
+            btnContinue.Location = new Point(101, 381);
             btnContinue.Name = "btnContinue";
             btnContinue.Size = new Size(211, 34);
             btnContinue.TabIndex = 7;
@@ -115,7 +115,7 @@
             // 
             btnStart.BackColor = Color.DarkTurquoise;
             btnStart.Font = new Font("Showcard Gothic", 9F, FontStyle.Bold);
-            btnStart.Location = new Point(138, 381);
+            btnStart.Location = new Point(402, 381);
             btnStart.Name = "btnStart";
             btnStart.Size = new Size(151, 49);
             btnStart.TabIndex = 4;
