@@ -121,7 +121,7 @@ namespace Memory_Game.Logic
             clicked.IsRevealed = true;
 
 
-            // erste Karte
+            // Erste Karte
             if (firstCard == null)
             {
                 firstCard = clicked;
@@ -129,8 +129,8 @@ namespace Memory_Game.Logic
             }
 
 
-
-            // zwei kart
+            
+            // zweite Karte
             secondCard = clicked;
 
             // Ein Zug besteht aus zwei Karten
