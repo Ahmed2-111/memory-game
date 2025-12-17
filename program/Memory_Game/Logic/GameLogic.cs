@@ -130,7 +130,7 @@ namespace Memory_Game.Logic
 
 
             
-            // zweite Karte
+            // Zweite Karte
             secondCard = clicked;
 
             // Ein Zug besteht aus zwei Karten
