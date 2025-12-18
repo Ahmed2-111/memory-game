@@ -33,3 +33,21 @@ Wie verwendet man das Programm? Hier genügt eine Beschreibung der ersten Schrit
 2. Git für Windows: https://git-scm.com/download/win
 3. PlantUML: https://plantuml.com/ (falls Sie nicht gerne klicken und Diagramme auch gern im Git verwalten)
 4. Gitlab bietet auch eine Kanban-Funktionalität (siehe Boards & Issues) - nutzen Sie dies für Ihr Projektmanagement
+
+
+
+## Datenbank einrichten (wichtig!)
+
+Damit das Spiel bei allen Gruppenmitgliedern korrekt funktioniert,
+muss die lokale Datenbank einmalig eingerichtet werden.
+
+### Schritte:
+
+1. Projekt von GitLab pullen
+2. Visual Studio öffnen
+3. Ansicht  Server-Explorer
+4. SQL Server  (localdb)\MSSQLLocalDB öffnen
+5. Neue Datenbank erstellen:
+   Name: Memory_Game_GroupDB
+6. SQL-Skript Create_Highscores.sql ausführen
+7. Projekt starten

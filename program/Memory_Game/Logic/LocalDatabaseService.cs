@@ -19,15 +19,23 @@ namespace Memory_Game.Data
             if (score == null)
                 throw new ArgumentNullException(nameof(score));
 
+
+            // Neue SQL-Verbindung mit der ConnectionString erstellen
             using var conn = new SqlConnection(_cs);
+
+            // Verbindung zur Datenbank öffnen
             conn.Open();
 
+            // SQL-Befehl zum Einfügen eines neuen Highscores
             string sql = @"
                 INSERT INTO dbo.Highscores
                 (PlayerName, TimeSeconds, Moves, GameMode, PlayedAt)
                 VALUES (@name, @time, @moves, @mode, @date)";
 
+            // SQL-Command erstellen
             using var cmd = new SqlCommand(sql, conn);
+
+            // Übergabe der Werte an die SQL-Parameter
             cmd.Parameters.AddWithValue("@name", score.PlayerName);
             cmd.Parameters.AddWithValue("@time", score.TimeSeconds);
             cmd.Parameters.AddWithValue("@moves", score.Moves);
@@ -37,9 +45,10 @@ namespace Memory_Game.Data
             cmd.ExecuteNonQuery();
         }
 
+
+        // LOAD HIGHSCORES UND SPEICHERN
         
-        // LOAD HIGHSCORES
-        
+
         public List<Highscore> LoadHighscores()
         {
             var list = new List<Highscore>();
@@ -47,18 +56,24 @@ namespace Memory_Game.Data
             using var conn = new SqlConnection(_cs);
             conn.Open();
 
+
+           
             string sql = @"
                 SELECT Id, PlayerName, TimeSeconds, Moves, GameMode, PlayedAt
                 FROM Highscores
                 ORDER BY TimeSeconds ASC";
 
             using var cmd = new SqlCommand(sql, conn);
+
+            // Reader zum Lesen der Datensätze ausführen
             using var reader = cmd.ExecuteReader();
 
             while (reader.Read())
             {
                 list.Add(new Highscore
                 {
+
+                    // Spalten werden über ihren Index gelesen
                     Id = reader.GetInt32(0),
                     PlayerName = reader.GetString(1),
                     TimeSeconds = reader.GetInt32(2),
