@@ -1,51 +1,50 @@
-﻿
-using Memory_Game.Data;
+﻿using Memory_Game.Data;
 
 
 namespace Memory_Game.Data
 {
-    // Diese Klasse ist STATIC,
-    // weil wir keinen Zustand speichern müssen
-    // und sie überall im Projekt leicht aufrufbar sein soll
+    // This class is STATIC
+    // because we do not need to store state
+    // and it should be easily accessible throughout the project
     public static class HighscoreManager
     {
-        // Zentrale Datenbank-Instanz
-        // Wird genau EINMAL erstellt und wiederverwendet
+        // Central database instance
+        // Created exactly ONCE and reused
         private static readonly LocalDatabaseService _db =
             new LocalDatabaseService();
 
-        
-        // SPEICHERT EINEN HIGHSCORE IN DER DATENBANK
-        
+
+        // STORES A HIGHSCORE IN THE DATABASE
+
         public static void SaveHighscore(
-            string playerName,            // Name des Spielers
-            int timeSeconds,              // Spielzeit in Sekunden
-            int moves,                   // Anzahl der Züge
-            string gameMode              // Spielmodus (Einfach/Mittel/Schwer)
+            string playerName,            // Player name
+            int timeSeconds,              // Game time in seconds
+            int moves,                    // Number of moves
+            string gameMode               // Game mode (Easy/Medium/Hard)
         )
         {
-           
-            // Neues Highscore-Objekt erstellen
+
+            // Create a new highscore object
             var score = new Highscore
             {
-                PlayerName = playerName,      // Spielername setzen
-                TimeSeconds = timeSeconds,    // Zeit setzen
-                Moves = moves,                // Züge setzen
-                GameMode = gameMode,          // Modus setzen
-                PlayedAt = DateTime.Now       // Aktuelles Datum/Zeit
+                PlayerName = playerName,      // Set player name
+                TimeSeconds = timeSeconds,    // Set time
+                Moves = moves,                // Set moves
+                GameMode = gameMode,          // Set mode
+                PlayedAt = DateTime.Now       // Current date/time
             };
 
-           
-            // Übergibt das Objekt an den Datenbank-Service,
+
+            // Pass the object to the database service
             _db.SaveHighscore(score);
         }
 
 
-        // Lädt ALLE HIGHSCORES AUS DER DATENBANK
+        // LOADS ALL HIGHSCORES FROM THE DATABASE
         public static List<Highscore> LoadHighscores()
         {
-            // Holt alle Highscores aus der Datenbank
-            // und gibt sie als Liste zurück
+            // Fetches all highscores from the database
+            // and returns them as a list
             return _db.LoadHighscores();
         }
     }
