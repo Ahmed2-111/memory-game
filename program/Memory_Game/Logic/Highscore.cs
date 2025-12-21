@@ -2,27 +2,27 @@
 
 namespace Memory_Game.Data
 {
-    
-    //Repräsentiert einen einzelnen Highscore-Eintrag in der Datenbank.
-    
+
+    // Represents a single highscore entry in the database
+
     public class Highscore
     {
-        // Primärschlüssel aus der Datenbank
+        // Primary key from the database
         public int Id { get; set; }
 
-        // Name des Spielers
+        // Player name
         public string PlayerName { get; set; } = string.Empty;
 
-        // Benötigte Zeit in Sekunden
+        // Time required in seconds
         public int TimeSeconds { get; set; }
 
-        // Anzahl der Spielzüge
+        // Number of moves made
         public int Moves { get; set; }
 
-        // Spielmodus (Einfach / Mittel / Schwer / Multi)
+        // Game mode (Easy / Medium / Hard / Multi)
         public string GameMode { get; set; } = string.Empty;
 
-        // Zeitpunkt, wann das Spiel beendet wurde
+        // Date and time when the game was finished
         public DateTime PlayedAt { get; set; }
     }
 }
