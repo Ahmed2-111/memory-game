@@ -1,9 +1,8 @@
-﻿// Zugriff auf Datenbank-Logik (Highscore speichern)
+﻿// Access to database logic (saving highscores)
 using Memory_Game.Data;
 
-// Zugriff auf Spiellogik (Board, Karten, Spieler)
+// Access to game logic (board, cards, players)
 using Memory_Game.Logic;
-
 
 using System;
 using System.Collections.Generic;
@@ -13,58 +12,57 @@ using Timer = System.Windows.Forms.Timer;
 
 namespace Memory_Game.Forms
 {
-    // GameForm ist das Hauptspielfenster
+    // GameForm is the main game window
     public partial class GameForm : Form
     {
-        // Speichert, ob Multiplayer gespielt wird
+        // Indicates whether multiplayer mode is active
         private readonly bool isMultiplayer;
 
-        // Namen der Spieler
+        // Player names
         private readonly string player1;
         private readonly string player2;
 
-        // Aktueller Schwierigkeitsgrad
+        // Current difficulty mode
         private readonly string mode;
 
-        // Timer für die Spielzeit
+        // Timer for game time
         private Timer gameTimer;
 
-        // Timer zum Zurückdrehen der Karten
+        // Timer for flipping cards back
         private Timer flipBackTimer;
 
-        // Vergangene Spielzeit in Sekunden
+        // Elapsed game time in seconds
         private int elapsedSeconds = 0;
 
-        // Dictionary für Bilder je nach Modus
+        // Dictionary containing image sets per mode
         private Dictionary<string, List<Image>> imageSets = new();
 
-        // Zentrale Spiellogik
+        // Central game logic
         private GameLogic logic;
 
 
 
-        //        KONSTRUKTOR
+        //        CONSTRUCTOR
         public GameForm(string mode, bool isMultiplayer, string player1 = null, string player2 = null)
         {
-           
             InitializeComponent();
 
-            // Übergabeparameter speichern
+            // Store constructor parameters
             this.mode = mode;
             this.isMultiplayer = isMultiplayer;
             this.player1 = player1 ?? "Spieler 1";
             this.player2 = player2 ?? "Spieler 2";
 
-            // Bilder laden
+            // Load images
             LoadResources();
 
-            // Timer starten
+            // Initialize timers
             InitTimers();
 
-            // Spiellogik initialisieren
+            // Initialize game logic
             logic = new GameLogic(mode, imageSets, isMultiplayer);
 
-            // UI initialisieren
+            // Initialize UI
             InitializeTopBar();
             BuildUIBoard();
             UpdateUI();
@@ -72,27 +70,27 @@ namespace Memory_Game.Forms
 
 
 
-        //        TIMER
+        //        TIMERS
         private void InitTimers()
         {
-            // Timer für Spielzeit
+            // Timer for tracking game time
             gameTimer = new Timer();
-            gameTimer.Interval = 1000;            // 1 Sekunde
+            gameTimer.Interval = 1000;            // 1 second
             gameTimer.Tick += GameTimer_Tick;
             gameTimer.Start();
 
-            // Timer zum Umdrehen der Karten
+            // Timer for flipping cards back
             flipBackTimer = new Timer();
-            flipBackTimer.Interval = 900;          // kurze Verzögerung
+            flipBackTimer.Interval = 900;         // short delay
             flipBackTimer.Tick += FlipBackTimer_Tick;
         }
 
 
 
-        //        RESSOURCEN
+        //        RESOURCES
         private void LoadResources()
         {
-            // Jedem Schwierigkeitsgrad werden Bilder zugewiesen
+            // Assign images to each difficulty level
             imageSets = new Dictionary<string, List<Image>>
             {
                 {
@@ -142,31 +140,31 @@ namespace Memory_Game.Forms
 
 
 
-        //        UI KOPFZEILE
+        //        UI TOP BAR
         private void InitializeTopBar()
         {
-            // Anzeige des Modus
+            // Display game mode
             lblMode.Text = $"Modus: {mode}";
 
-            // Anzeige der Spieler
+            // Display player names
             lblUser.Text = isMultiplayer
                 ? $"{player1} VS {player2}"
                 : $"Spieler: {player1}";
 
-            // Startwerte
+            // Initial values
             lblTimer.Text = "Zeit: 00:00";
             lblMoves.Text = "Züge: 0";
         }
 
 
 
-        //        SPIELFELD
+        //        GAME BOARD
         private void BuildUIBoard()
         {
-            // Vorhandene Karten entfernen
+            // Remove existing cards
             flpCards.Controls.Clear();
 
-            // Für jede Karte ein Button
+            // Create a button for each card
             for (int i = 0; i < logic.Board.Cards.Count; i++)
             {
                 Button btn = new Button
@@ -177,62 +175,61 @@ namespace Memory_Game.Forms
                     BackgroundImageLayout = ImageLayout.Stretch,
                     BackColor = Color.FromArgb(60, 60, 60),
                     FlatStyle = FlatStyle.Flat,
-                    Tag = i // Index der Karte
+                    Tag = i // Card index
                 };
 
-                // Klick-Event
+                // Click event
                 btn.Click += Card_Click;
 
-                // Button hinzufügen
+                // Add button to layout
                 flpCards.Controls.Add(btn);
             }
         }
 
-        
-        
-        
+
+
         private void Card_Click(object sender, EventArgs e)
         {
-            //  prüfen ob Button
+            // Check if sender is a button
             if (sender is not Button btn)
                 return;
 
             int index = (int)btn.Tag;
 
-            // Während Animation keine Eingaben
+            // No input during animation
             if (logic.IsBusy)
                 return;
 
-            // Karte umdrehen
+            // Try to flip card
             if (!logic.TryFlipCard(index, out bool isMatch, out bool isComplete))
                 return;
 
             UpdateUI();
 
-            // Kein Treffer  Karten zurückdrehen
+            // No match → flip cards back
             if (!isMatch && logic.TwoCardsOpened)
             {
                 flipBackTimer.Start();
                 return;
             }
 
-            // Spiel beendet?
+            // Game finished?
             if (isComplete)
                 EndGame();
         }
 
 
 
-        //        KARTEN ZURÜCKDREHEN
+        //        FLIP CARDS BACK
         private void FlipBackTimer_Tick(object sender, EventArgs e)
         {
-            // Timer stoppen
+            // Stop timer
             flipBackTimer.Stop();
 
-            // Karten zurücksetzen
+            // Reset cards
             logic.ResetFailedPair();
 
-            // Spieler wechseln im Multiplayer
+            // Switch player in multiplayer
             if (isMultiplayer)
                 logic.SwitchPlayer();
 
@@ -240,29 +237,30 @@ namespace Memory_Game.Forms
         }
 
 
-        //        UI AKTUALISIEREN
+
+        //        UPDATE UI
         private void UpdateUI()
         {
-            // Alle Karten aktualisieren
+            // Update all cards
             for (int i = 0; i < logic.Board.Cards.Count; i++)
             {
                 var card = logic.Board.Cards[i];
                 var btn = (Button)flpCards.Controls[i];
 
-                // Bild anzeigen oder Fragezeichen
+                // Show image or question mark
                 btn.BackgroundImage =
                     (card.IsMatched || card.IsRevealed)
                         ? card.Image
                         : Properties.Resources.questionmark;
             }
 
-            // Zug-Anzeige aktualisieren
+            // Update move counter
             lblMoves.Text = $"Züge: {logic.Moves}";
         }
 
 
 
-        //        ZEITMESSUNG
+        //        TIME TRACKING
         private void GameTimer_Tick(object sender, EventArgs e)
         {
             elapsedSeconds++;
@@ -272,21 +270,21 @@ namespace Memory_Game.Forms
         }
 
 
-       
-        //        SPIEL ENDE
+
+        //        GAME OVER
         private void EndGame()
         {
-            // Timer stoppen
+            // Stop timer
             gameTimer.Stop();
 
-            // Karten deaktivieren
+            // Disable all cards
             foreach (Control c in flpCards.Controls)
                 c.Enabled = false;
 
-            // singelplayer
+            // Singleplayer
             if (!isMultiplayer)
             {
-                // Highscore speichern
+                // Save highscore
                 HighscoreManager.SaveHighscore(
                     player1,
                     elapsedSeconds,
@@ -295,11 +293,11 @@ namespace Memory_Game.Forms
                 );
 
                 MessageBox.Show(
-                    $"Spiel beendet!\n\n" +
+                    $"Game Over!\n\n" +
                     $"Name: {player1}\n" +
-                    $"Zeit: {elapsedSeconds} Sekunden\n" +
-                    $"Züge: {logic.Moves}\n" +
-                    $"Modus: {mode}"
+                    $"Time: {elapsedSeconds} seconds\n" +
+                    $"Moves: {logic.Moves}\n" +
+                    $"Mode: {mode}"
                 );
             }
 
@@ -312,28 +310,28 @@ namespace Memory_Game.Forms
                 string winner =
                     p1 > p2 ? player1 :
                     p2 > p1 ? player2 :
-                    "Unentschieden";
+                    "Draw";
 
-                // Beide Spieler speichern
+                // Save both players
                 HighscoreManager.SaveHighscore(player1, elapsedSeconds, p1, mode + " (Multi)");
                 HighscoreManager.SaveHighscore(player2, elapsedSeconds, p2, mode + " (Multi)");
 
                 MessageBox.Show(
-                    $"Spiel beendet!\n\n" +
-                    $"Gewinner: {winner}\n\n" +
+                    $"Game Over!\n\n" +
+                    $"Winner: {winner}\n\n" +
                     $"{player1}: {p1}\n" +
                     $"{player2}: {p2}"
                 );
             }
 
-            // Highscore anzeigen
+            // Show highscore screen
             this.Hide();
             new HighscoreForm().Show();
         }
 
 
 
-        //        ZURÜCK
+        //        BACK
         private void btnBack_Click(object sender, EventArgs e)
         {
             new FormMainMenu(isMultiplayer, player1, player2).Show();

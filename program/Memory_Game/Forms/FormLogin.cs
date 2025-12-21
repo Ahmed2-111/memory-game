@@ -12,13 +12,13 @@ namespace Memory_Game.Forms
 {
     public partial class FormLogin : Form
     {
-        // Konstruktor des Login-Forms
+        // Constructor of the login form
         public FormLogin()
         {
             InitializeComponent();
 
-            // UI-Elemente zu Beginn ausblenden
-            // (werden erst nach Auswahl des Spielmodus angezeigt)
+            // Hide UI elements at startup
+            // (they will be shown after selecting the game mode)
             lblPlayer1.Visible = false;
             txtPlayer1.Visible = false;
 
@@ -28,39 +28,39 @@ namespace Memory_Game.Forms
             btnStart.Visible = false;
         }
 
-        // Beenden-Button (schließt das Fenster)
+        // Exit button (closes the window)
         private void button2_Click(object sender, EventArgs e)
         {
             this.Close();
         }
 
-        // Minimieren-Button
+        // Minimize button
         private void button1_Click(object sender, EventArgs e)
         {
             this.WindowState = FormWindowState.Minimized;
         }
 
-        // Weiter-Button: prüft den gewählten Spielmodus
-        // und zeigt die passenden Eingabefelder an
+        // Continue button: checks the selected game mode
+        // and shows the appropriate input fields
         private void btnContinue_Click(object sender, EventArgs e)
         {
-            // Einzelspieler-Modus
+            // Singleplayer mode
             if (rbSingleplayer.Checked)
             {
-                // Spieler 1 anzeigen
+                // Show player 1
                 lblPlayer1.Visible = true;
                 txtPlayer1.Visible = true;
 
-                // Spieler 2 bleibt verborgen
+                // Player 2 stays hidden
                 lblPlayer2.Visible = false;
                 txtPlayer2.Visible = false;
 
                 btnStart.Visible = true;
             }
-            // Mehrspieler-Modus
+            // Multiplayer mode
             else if (rbMultiplayer.Checked)
             {
-                // Beide Spielernamen anzeigen
+                // Show both player name inputs
                 lblPlayer1.Visible = true;
                 txtPlayer1.Visible = true;
 
@@ -69,24 +69,24 @@ namespace Memory_Game.Forms
 
                 btnStart.Visible = true;
             }
-            // Kein Modus ausgewählt
+            // No mode selected
             else
             {
-                MessageBox.Show("Bitte wähle einen Spielmodus aus!");
+                MessageBox.Show("Please select a game mode!");
             }
         }
 
-        // Start-Button: öffnet das Hauptmenü
-        // und übergibt die Spielerinformationen
+        // Start button: opens the main menu
+        // and passes the player information
         private void btnstart_Click(object sender, EventArgs e)
         {
-            // Einzelspieler starten
+            // Start singleplayer
             if (rbSingleplayer.Checked)
             {
                 FormMainMenu menu = new FormMainMenu(
-                    false,                      // kein Multiplayer
-                    txtPlayer1.Text.Trim(),     // Name Spieler 1
-                    null                         // kein Spieler 2
+                    false,                      // multiplayer disabled
+                    txtPlayer1.Text.Trim(),     // player 1 name
+                    null                         // no player 2
                 );
 
                 menu.Show();
@@ -94,13 +94,13 @@ namespace Memory_Game.Forms
                 return;
             }
 
-            // Mehrspieler starten
+            // Start multiplayer
             if (rbMultiplayer.Checked)
             {
                 FormMainMenu menu = new FormMainMenu(
-                    true,                       // Multiplayer aktiv
-                    txtPlayer1.Text.Trim(),     // Name Spieler 1
-                    txtPlayer2.Text.Trim()      // Name Spieler 2
+                    true,                       // multiplayer enabled
+                    txtPlayer1.Text.Trim(),     // player 1 name
+                    txtPlayer2.Text.Trim()      // player 2 name
                 );
 
                 menu.Show();

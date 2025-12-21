@@ -6,15 +6,15 @@ namespace Memory_Game.Forms
 {
     public partial class FormMainMenu : Form
     {
-        // Standard-Theme für das Spiel
+        // Default theme for the game
         private string selectedTheme = "Früchte";
 
-        // Spielmodus und Spielernamen
+        // Game mode and player names
         private bool isMultiplayer;
         private string player1;
         private string player2;
 
-        // Konstruktor erhält Spielmodus und Spielernamen vom Login-Form
+        // Constructor receives game mode and player names from the login form
         public FormMainMenu(bool isMultiplayer, string player1, string player2)
         {
             InitializeComponent();
@@ -24,21 +24,21 @@ namespace Memory_Game.Forms
             this.player2 = player2;
         }
 
-        // Startet das Spiel im einfachen Schwierigkeitsgrad
+        // Starts the game on easy difficulty
         private void BtnStartEasy_Click(object sender, EventArgs e)
         {
             var game = new GameForm(
-                "Einfach",       // Schwierigkeitsgrad
-                isMultiplayer,   // Einzel- oder Mehrspieler
-                player1,         // Spieler 1
-                player2          // Spieler 2 (null bei Einzelspieler)
+                "Einfach",       // difficulty level
+                isMultiplayer,   // singleplayer or multiplayer
+                player1,         // player 1
+                player2          // player 2 (null in singleplayer)
             );
 
             game.Show();
             this.Hide();
         }
 
-        // Startet das Spiel im mittleren Schwierigkeitsgrad
+        // Starts the game on medium difficulty
         private void BtnStartMedium_Click(object sender, EventArgs e)
         {
             var game = new GameForm(
@@ -52,7 +52,7 @@ namespace Memory_Game.Forms
             this.Hide();
         }
 
-        // Startet das Spiel im schweren Schwierigkeitsgrad
+        // Starts the game on hard difficulty
         private void BtnStartHard_Click(object sender, EventArgs e)
         {
             var game = new GameForm(
@@ -66,22 +66,16 @@ namespace Memory_Game.Forms
             this.Hide();
         }
 
-      
         private void panelEasy_Paint(object sender, PaintEventArgs e)
         {
-           
         }
 
-      
         private void FormMainMenu_Load(object sender, EventArgs e)
         {
-            
         }
 
-       
         private void lblSubtitle_Click(object sender, EventArgs e)
         {
-            
         }
     }
 }

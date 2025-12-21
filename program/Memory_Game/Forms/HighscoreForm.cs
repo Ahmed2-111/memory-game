@@ -6,33 +6,29 @@ using System.Windows.Forms;
 
 namespace Memory_Game.Forms
 {
-    
     public partial class HighscoreForm : Form
     {
         public HighscoreForm()
         {
-            
             InitializeComponent();
 
-            // Lädt die Highscores direkt beim Öffnen des Fensters
+            // Load highscores immediately when the window opens
             LoadHighscores();
         }
 
-        
-       
         private void LoadHighscores()
         {
-            // Sicherstellen, dass die Liste leer ist
+            // Ensure the list is empty
             lvHighscores.Items.Clear();
 
-            // Highscores aus der Datenbank abrufen
+            // Retrieve highscores from the database
             var list = HighscoreManager.LoadHighscores();
 
-            // Falls keine Daten vorhanden sind
+            // If no data is available
             if (list == null || list.Count == 0)
             {
                 MessageBox.Show(
-                    "Keine Highscores gefunden!",
+                    "No highscores found!",
                     "Information",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information
@@ -40,24 +36,22 @@ namespace Memory_Game.Forms
                 return;
             }
 
-            
-            // Sortierung
+            // Sorting
             var sortedList = list
-                .OrderBy(h => h.TimeSeconds)      // Zuerst nach Zeit (schnellste zuerst),
-                .ThenBy(h => h.Moves)            // bei gleicher Zeit nach Anzahl der Züge
+                .OrderBy(h => h.TimeSeconds)   // First by time (fastest first)
+                .ThenBy(h => h.Moves)          // If same time, by number of moves
                 .ToList();
 
-            
-            // Listview Füllen
+            // Fill the ListView
             foreach (var entry in sortedList)
             {
-                // Erster Eintrag = Spielername
+                // First column = player name
                 ListViewItem item = new ListViewItem(entry.PlayerName);
 
-                // Spielmodus (Einfach / Mittel / Schwer / Multi)
+                // Game mode (Easy / Medium / Hard / Multi)
                 item.SubItems.Add(entry.GameMode);
 
-                // Zeit im Format mm:ss
+                // Time formatted as mm:ss
                 string timeFormatted =
                     TimeSpan
                     .FromSeconds(entry.TimeSeconds)
@@ -65,23 +59,19 @@ namespace Memory_Game.Forms
 
                 item.SubItems.Add(timeFormatted);
 
-                // Anzahl der Züge / Punkte
+                // Number of moves / points
                 item.SubItems.Add(entry.Moves.ToString());
 
-                // Eintrag zur ListView hinzufügen
+                // Add entry to ListView
                 lvHighscores.Items.Add(item);
             }
         }
 
-
-        
-        //        ZURÜCK BUTTON
+        //        BACK BUTTON
         private void btnBack_Click(object sender, EventArgs e)
         {
-           
-            this.Close();               // Highscore-Fenster schließen
-
-
+            // Close the highscore window
+            this.Close();
         }
     }
 }
