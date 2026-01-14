@@ -46,6 +46,7 @@
             btnStartHard = new Button();
             pictureBox1 = new PictureBox();
             pictureBox2 = new PictureBox();
+            btnSettings = new Button();
             panelEasy.SuspendLayout();
             panelMedium.SuspendLayout();
             panelHard.SuspendLayout();
@@ -60,7 +61,7 @@
             lblSubtitle.Font = new Font("Showcard Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblSubtitle.Location = new Point(161, 305);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(653, 26);
+            lblSubtitle.Size = new Size(538, 20);
             lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "Finde alle Kartenpaare und trainiere dein Gedächtnis!";
             lblSubtitle.Click += lblSubtitle_Click;
@@ -85,7 +86,7 @@
             lblEasy.Font = new Font("Stencil", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblEasy.Location = new Point(55, 11);
             lblEasy.Name = "lblEasy";
-            lblEasy.Size = new Size(93, 24);
+            lblEasy.Size = new Size(75, 19);
             lblEasy.TabIndex = 0;
             lblEasy.Text = "Einfach";
             // 
@@ -95,7 +96,7 @@
             lblEasyInfo.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblEasyInfo.Location = new Point(21, 62);
             lblEasyInfo.Name = "lblEasyInfo";
-            lblEasyInfo.Size = new Size(154, 23);
+            lblEasyInfo.Size = new Size(127, 19);
             lblEasyInfo.TabIndex = 1;
             lblEasyInfo.Text = "12 Karten (6 Paare)";
             // 
@@ -128,7 +129,7 @@
             lblMedium.Font = new Font("Stencil", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblMedium.Location = new Point(80, 10);
             lblMedium.Name = "lblMedium";
-            lblMedium.Size = new Size(81, 24);
+            lblMedium.Size = new Size(66, 19);
             lblMedium.TabIndex = 0;
             lblMedium.Text = "Mittel";
             // 
@@ -138,7 +139,7 @@
             lblMediumInfo.Font = new Font("Segoe UI", 10F);
             lblMediumInfo.Location = new Point(50, 60);
             lblMediumInfo.Name = "lblMediumInfo";
-            lblMediumInfo.Size = new Size(154, 23);
+            lblMediumInfo.Size = new Size(127, 19);
             lblMediumInfo.TabIndex = 1;
             lblMediumInfo.Text = "16 Karten (8 Paare)";
             // 
@@ -170,7 +171,7 @@
             lblHard.Font = new Font("Stencil", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblHard.Location = new Point(75, 10);
             lblHard.Name = "lblHard";
-            lblHard.Size = new Size(90, 24);
+            lblHard.Size = new Size(72, 19);
             lblHard.TabIndex = 0;
             lblHard.Text = "Schwer";
             // 
@@ -180,7 +181,7 @@
             lblHardInfo.Font = new Font("Segoe UI", 10F);
             lblHardInfo.Location = new Point(40, 60);
             lblHardInfo.Name = "lblHardInfo";
-            lblHardInfo.Size = new Size(163, 23);
+            lblHardInfo.Size = new Size(135, 19);
             lblHardInfo.TabIndex = 1;
             lblHardInfo.Text = "24 Karten (12 Paare)";
             // 
@@ -213,10 +214,21 @@
             pictureBox2.TabIndex = 6;
             pictureBox2.TabStop = false;
             // 
+            // btnSettings
+            // 
+            btnSettings.Location = new Point(357, 12);
+            btnSettings.Name = "btnSettings";
+            btnSettings.Size = new Size(174, 23);
+            btnSettings.TabIndex = 7;
+            btnSettings.Text = "Einstellungen";
+            btnSettings.UseVisualStyleBackColor = true;
+            btnSettings.Click += btnSettings_Click;
+            // 
             // FormMainMenu
             // 
             BackColor = Color.IndianRed;
             ClientSize = new Size(900, 624);
+            Controls.Add(btnSettings);
             Controls.Add(panelHard);
             Controls.Add(panelMedium);
             Controls.Add(panelEasy);
@@ -241,5 +253,6 @@
 
         private PictureBox pictureBox1;
         private PictureBox pictureBox2;
+        private Button btnSettings;
     }
 }

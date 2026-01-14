@@ -1,4 +1,5 @@
 ﻿using Memory_game.Logic;
+using Memory_Game.Logic;
 using System;
 using System.Windows.Forms;
 
@@ -76,6 +77,17 @@ namespace Memory_Game.Forms
 
         private void lblSubtitle_Click(object sender, EventArgs e)
         {
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnSettings_Click(object sender, EventArgs e)
+        {
+            SoundManager.PlayButtonClick();
+            new SettingsForm().ShowDialog();
         }
     }
 }

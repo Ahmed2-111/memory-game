@@ -12,6 +12,28 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <None Remove="Properties\Resources\Gemüse\carrot.png" />
+	  <None Remove="Properties\Resources\Sounds\button_click.wav" />
+	  <None Remove="Properties\Resources\Sounds\card_flip.wav" />
+	  <None Remove="Properties\Resources\Sounds\game_end.wav" />
+	  <None Remove="Properties\Resources\Sounds\match_fail.wav" />
+	  <None Remove="Properties\Resources\Sounds\match_success.wav" />
+	  <None Remove="Properties\Resources\Sounds\pause.wav" />
+	  <None Remove="Properties\Resources\Sounds\resume.wav" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Include="Properties\Resources\Gemüse\carrot.png" />
+	  <EmbeddedResource Include="Properties\Resources\Sounds\button_click.wav" />
+	  <EmbeddedResource Include="Properties\Resources\Sounds\card_flip.wav" />
+	  <EmbeddedResource Include="Properties\Resources\Sounds\game_end.wav" />
+	  <EmbeddedResource Include="Properties\Resources\Sounds\match_fail.wav" />
+	  <EmbeddedResource Include="Properties\Resources\Sounds\match_success.wav" />
+	  <EmbeddedResource Include="Properties\Resources\Sounds\pause.wav" />
+	  <EmbeddedResource Include="Properties\Resources\Sounds\resume.wav" />
+	</ItemGroup>
+
+	<ItemGroup>
 	  <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.3" />
 	</ItemGroup>
 

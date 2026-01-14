@@ -1,7 +1,4 @@
-﻿// Access to database logic (saving highscores)
-using Memory_Game.Data;
-
-// Access to game logic (board, cards, players)
+﻿using Memory_Game.Data;
 using Memory_Game.Logic;
 
 using System;
@@ -12,159 +9,181 @@ using Timer = System.Windows.Forms.Timer;
 
 namespace Memory_Game.Forms
 {
-    // GameForm is the main game window
     public partial class GameForm : Form
     {
-        // Indicates whether multiplayer mode is active
         private readonly bool isMultiplayer;
-
-        // Player names
         private readonly string player1;
         private readonly string player2;
-
-        // Current difficulty mode
         private readonly string mode;
 
-        // Timer for game time
-        private Timer gameTimer;
+        private Timer gameTimer = null!;
+        private Timer flipBackTimer = null!;
 
-        // Timer for flipping cards back
-        private Timer flipBackTimer;
-
-        // Elapsed game time in seconds
+        private bool isPaused = false;
         private int elapsedSeconds = 0;
 
-        // Dictionary containing image sets per mode
         private Dictionary<string, List<Image>> imageSets = new();
+        private GameLogic logic = null!;
 
-        // Central game logic
-        private GameLogic logic;
-
-
-
-        //        CONSTRUCTOR
+        // ---------------- KONSTRUKTOR ----------------
         public GameForm(string mode, bool isMultiplayer, string player1 = null, string player2 = null)
         {
             InitializeComponent();
 
-            // Store constructor parameters
             this.mode = mode;
             this.isMultiplayer = isMultiplayer;
             this.player1 = player1 ?? "Spieler 1";
             this.player2 = player2 ?? "Spieler 2";
 
-            // Load images
             LoadResources();
-
-            // Initialize timers
             InitTimers();
 
-            // Initialize game logic
             logic = new GameLogic(mode, imageSets, isMultiplayer);
 
-            // Initialize UI
             InitializeTopBar();
             BuildUIBoard();
             UpdateUI();
         }
 
-
-
-        //        TIMERS
+        // ---------------- TIMER ----------------
         private void InitTimers()
         {
-            // Timer for tracking game time
-            gameTimer = new Timer();
-            gameTimer.Interval = 1000;            // 1 second
+            gameTimer = new Timer { Interval = 1000 };
             gameTimer.Tick += GameTimer_Tick;
             gameTimer.Start();
 
-            // Timer for flipping cards back
-            flipBackTimer = new Timer();
-            flipBackTimer.Interval = 900;         // short delay
+            flipBackTimer = new Timer { Interval = 900 };
             flipBackTimer.Tick += FlipBackTimer_Tick;
         }
 
-
-
-        //        RESOURCES
+        // ---------------- RESSOURCEN (CATEGORIES) ----------------
         private void LoadResources()
         {
-            // Assign images to each difficulty level
-            imageSets = new Dictionary<string, List<Image>>
+            imageSets.Clear();
+
+            string category = SettingsManager.ImageCategory;
+            List<Image> allImages = new();
+
+            // -------- Bilder je Kategorie --------
+            switch (category)
             {
-                {
-                    "Einfach",
-                    new List<Image>
+                case "Früchte":
+                    allImages.AddRange(new[]
                     {
-                        Properties.Resources.apple,
-                        Properties.Resources.banana,
-                        Properties.Resources.kiwi,
-                        Properties.Resources.orange,
-                        Properties.Resources.pear,
-                        Properties.Resources.watermelon
-                    }
-                },
-                {
-                    "Mittel",
-                    new List<Image>
+                Properties.Resources.apple,
+                Properties.Resources.banana,
+                Properties.Resources.kiwi,
+                Properties.Resources.orange,
+                Properties.Resources.pear,
+                Properties.Resources.watermelon,
+                Properties.Resources.strawberry,
+                Properties.Resources.pineapple,
+                Properties.Resources.cherry,
+                Properties.Resources.grape,
+                Properties.Resources.lemon,
+                Properties.Resources.peach
+            });
+                    break;
+
+                case "Gemüse":
+                    allImages.AddRange(new[]
                     {
-                        Properties.Resources.cat,
-                        Properties.Resources.dog,
-                        Properties.Resources.lion,
-                        Properties.Resources.monkey,
-                        Properties.Resources.panda,
-                        Properties.Resources.elephant,
-                        Properties.Resources.bird,
-                        Properties.Resources.fish
-                    }
-                },
-                {
-                    "Schwer",
-                    new List<Image>
+                Properties.Resources.carrot,
+                Properties.Resources.tomato,
+                Properties.Resources.broccoli,
+                Properties.Resources.cucumber,
+                Properties.Resources.onion,
+                Properties.Resources.potato,
+                Properties.Resources.pepper,
+                Properties.Resources.corn,
+                Properties.Resources.eggplant,
+                Properties.Resources.lettuce,
+                Properties.Resources.garlic,
+                Properties.Resources.pumpkin
+            });
+                    break;
+
+                case "Fahrzeuge":
+                    allImages.AddRange(new[]
                     {
-                        Properties.Resources.bus,
-                        Properties.Resources.house,
-                        Properties.Resources.key,
-                        Properties.Resources.bicycle,
-                        Properties.Resources.camera,
-                        Properties.Resources.padlock,
-                        Properties.Resources.star,
-                        Properties.Resources.encrypted,
-                        Properties.Resources.ship,
-                        Properties.Resources.heart
-                    }
-                }
-            };
+                Properties.Resources.car,
+                Properties.Resources.bus,
+                Properties.Resources.bicycle,
+                Properties.Resources.ship,
+                Properties.Resources.house,
+                Properties.Resources.camera,
+                Properties.Resources.truck,
+                Properties.Resources.train,
+                Properties.Resources.motorcycle,
+                Properties.Resources.airplane,
+                Properties.Resources.helicopter,
+                Properties.Resources.tractor
+            });
+                    break;
+
+                case "Tiere":
+                default:
+                    allImages.AddRange(new[]
+                    {
+                Properties.Resources.cat,
+                Properties.Resources.dog,
+                Properties.Resources.lion,
+                Properties.Resources.monkey,
+                Properties.Resources.panda,
+                Properties.Resources.elephant,
+                Properties.Resources.tiger,
+                Properties.Resources.horse,
+                Properties.Resources.cow,
+                Properties.Resources.sheep,
+                Properties.Resources.rabbit,
+                Properties.Resources.bear
+            });
+                    break;
+            }
+
+            // 🔒 Sicherheitsprüfung (einmalig)
+            if (allImages.Count < 12)
+            {
+                MessageBox.Show(
+                    $"Die Kategorie '{category}' benötigt mindestens 12 Bilder.\n" +
+                    $"Vorhanden: {allImages.Count}",
+                    "Fehler",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+
+                // Fallback: Tiere
+                SettingsManager.ImageCategory = "Tiere";
+                LoadResources();
+                return;
+            }
+
+            // -------- Zuweisung je Modus --------
+            imageSets["Einfach"] = allImages.Take(6).ToList();   // 6 Paare
+            imageSets["Mittel"] = allImages.Take(8).ToList();   // 8 Paare
+            imageSets["Schwer"] = allImages.Take(12).ToList();  // 12 Paare
         }
 
 
-
-        //        UI TOP BAR
+        // ---------------- UI ----------------
         private void InitializeTopBar()
         {
-            // Display game mode
             lblMode.Text = $"Modus: {mode}";
-
-            // Display player names
             lblUser.Text = isMultiplayer
                 ? $"{player1} VS {player2}"
                 : $"Spieler: {player1}";
 
-            // Initial values
             lblTimer.Text = "Zeit: 00:00";
             lblMoves.Text = "Züge: 0";
+
+            lblTimer.Visible = SettingsManager.ShowTimer;
+            ApplyTheme();
         }
 
-
-
-        //        GAME BOARD
         private void BuildUIBoard()
         {
-            // Remove existing cards
             flpCards.Controls.Clear();
 
-            // Create a button for each card
             for (int i = 0; i < logic.Board.Cards.Count; i++)
             {
                 Button btn = new Button
@@ -175,167 +194,142 @@ namespace Memory_Game.Forms
                     BackgroundImageLayout = ImageLayout.Stretch,
                     BackColor = Color.FromArgb(60, 60, 60),
                     FlatStyle = FlatStyle.Flat,
-                    Tag = i // Card index
+                    Tag = i
                 };
 
-                // Click event
                 btn.Click += Card_Click;
-
-                // Add button to layout
                 flpCards.Controls.Add(btn);
             }
         }
 
-
-
-        private void Card_Click(object sender, EventArgs e)
+        // ---------------- SPIELLOGIK ----------------
+        private void Card_Click(object? sender, EventArgs e)
         {
-            // Check if sender is a button
-            if (sender is not Button btn)
+            if (isPaused || sender is not Button btn)
                 return;
 
             int index = (int)btn.Tag;
+            if (logic.IsBusy) return;
 
-            // No input during animation
-            if (logic.IsBusy)
-                return;
-
-            // Try to flip card
             if (!logic.TryFlipCard(index, out bool isMatch, out bool isComplete))
                 return;
 
+            SoundManager.PlayCardFlip();
             UpdateUI();
 
-            // No match → flip cards back
             if (!isMatch && logic.TwoCardsOpened)
             {
+                SoundManager.PlayMatchFail();
                 flipBackTimer.Start();
                 return;
             }
 
-            // Game finished?
+            if (isMatch)
+                SoundManager.PlayMatchSuccess();
+
             if (isComplete)
                 EndGame();
         }
 
-
-
-        //        FLIP CARDS BACK
-        private void FlipBackTimer_Tick(object sender, EventArgs e)
+        private void FlipBackTimer_Tick(object? sender, EventArgs e)
         {
-            // Stop timer
             flipBackTimer.Stop();
-
-            // Reset cards
             logic.ResetFailedPair();
 
-            // Switch player in multiplayer
             if (isMultiplayer)
                 logic.SwitchPlayer();
 
             UpdateUI();
         }
 
-
-
-        //        UPDATE UI
         private void UpdateUI()
         {
-            // Update all cards
             for (int i = 0; i < logic.Board.Cards.Count; i++)
             {
                 var card = logic.Board.Cards[i];
                 var btn = (Button)flpCards.Controls[i];
 
-                // Show image or question mark
                 btn.BackgroundImage =
                     (card.IsMatched || card.IsRevealed)
                         ? card.Image
                         : Properties.Resources.questionmark;
             }
 
-            // Update move counter
             lblMoves.Text = $"Züge: {logic.Moves}";
         }
 
-
-
-        //        TIME TRACKING
-        private void GameTimer_Tick(object sender, EventArgs e)
+        // ---------------- ZEIT ----------------
+        private void GameTimer_Tick(object? sender, EventArgs e)
         {
-            elapsedSeconds++;
+            if (isPaused) return;
 
-            lblTimer.Text =
-                $"Zeit: {elapsedSeconds / 60:00}:{elapsedSeconds % 60:00}";
+            elapsedSeconds++;
+            lblTimer.Text = $"Zeit: {elapsedSeconds / 60:00}:{elapsedSeconds % 60:00}";
         }
 
+        // ---------------- PAUSE / RESUME ----------------
+        private void TogglePause()
+        {
+            if (!isPaused)
+            {
+                gameTimer.Stop();
+                flipBackTimer.Stop();
+                isPaused = true;
+                SoundManager.PlayPause();
+                MessageBox.Show("Spiel pausiert");
+            }
+            else
+            {
+                gameTimer.Start();
+                isPaused = false;
+                SoundManager.PlayResume();
+            }
+        }
 
+        // اربط هذا الحدث بزر Pause من Designer
+        private void btnPause_Click(object sender, EventArgs e)
+        {
+            TogglePause();
+        }
 
-        //        GAME OVER
+        // ---------------- SPIEL ENDE ----------------
         private void EndGame()
         {
-            // Stop timer
             gameTimer.Stop();
+            SoundManager.PlayGameEnd();
 
-            // Disable all cards
             foreach (Control c in flpCards.Controls)
                 c.Enabled = false;
 
-            // Singleplayer
-            if (!isMultiplayer)
-            {
-                // Save highscore
-                HighscoreManager.SaveHighscore(
-                    player1,
-                    elapsedSeconds,
-                    logic.Moves,
-                    mode
-                );
+            HighscoreManager.SaveHighscore(player1, elapsedSeconds, logic.Moves, mode);
 
-                MessageBox.Show(
-                    $"Game Over!\n\n" +
-                    $"Name: {player1}\n" +
-                    $"Time: {elapsedSeconds} seconds\n" +
-                    $"Moves: {logic.Moves}\n" +
-                    $"Mode: {mode}"
-                );
-            }
-
-            // Multiplayer
-            else
-            {
-                int p1 = logic.Player1Points;
-                int p2 = logic.Player2Points;
-
-                string winner =
-                    p1 > p2 ? player1 :
-                    p2 > p1 ? player2 :
-                    "Draw";
-
-                // Save both players
-                HighscoreManager.SaveHighscore(player1, elapsedSeconds, p1, mode + " (Multi)");
-                HighscoreManager.SaveHighscore(player2, elapsedSeconds, p2, mode + " (Multi)");
-
-                MessageBox.Show(
-                    $"Game Over!\n\n" +
-                    $"Winner: {winner}\n\n" +
-                    $"{player1}: {p1}\n" +
-                    $"{player2}: {p2}"
-                );
-            }
-
-            // Show highscore screen
-            this.Hide();
+            MessageBox.Show("Spiel beendet!");
+            Hide();
             new HighscoreForm().Show();
         }
 
+        // ---------------- THEME ----------------
+        private void ApplyTheme()
+        {
+            if (SettingsManager.Theme == "Light")
+            {
+                BackColor = Color.White;
+                lblMode.ForeColor = Color.Black;
+                lblUser.ForeColor = Color.Black;
+            }
+            else
+            {
+                BackColor = Color.FromArgb(30, 30, 30);
+                lblMode.ForeColor = Color.White;
+                lblUser.ForeColor = Color.White;
+            }
+        }
 
-
-        //        BACK
         private void btnBack_Click(object sender, EventArgs e)
         {
+            SoundManager.PlayButtonClick();
             new FormMainMenu(isMultiplayer, player1, player2).Show();
-            this.Close();
+            Close();
         }
     }
 }
