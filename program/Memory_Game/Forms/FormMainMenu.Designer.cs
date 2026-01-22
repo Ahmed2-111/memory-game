@@ -31,6 +31,7 @@
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMainMenu));
             lblSubtitle = new Label();
             panelEasy = new Panel();
             lblEasy = new Label();
@@ -47,6 +48,7 @@
             pictureBox1 = new PictureBox();
             pictureBox2 = new PictureBox();
             btnSettings = new Button();
+            btnShowStatistics_Click = new Button();
             panelEasy.SuspendLayout();
             panelMedium.SuspendLayout();
             panelHard.SuspendLayout();
@@ -59,9 +61,9 @@
             lblSubtitle.AutoSize = true;
             lblSubtitle.BackColor = Color.Ivory;
             lblSubtitle.Font = new Font("Showcard Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblSubtitle.Location = new Point(161, 305);
+            lblSubtitle.Location = new Point(152, 334);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(538, 20);
+            lblSubtitle.Size = new Size(653, 26);
             lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "Finde alle Kartenpaare und trainiere dein Gedächtnis!";
             lblSubtitle.Click += lblSubtitle_Click;
@@ -86,7 +88,7 @@
             lblEasy.Font = new Font("Stencil", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblEasy.Location = new Point(55, 11);
             lblEasy.Name = "lblEasy";
-            lblEasy.Size = new Size(75, 19);
+            lblEasy.Size = new Size(93, 24);
             lblEasy.TabIndex = 0;
             lblEasy.Text = "Einfach";
             // 
@@ -96,7 +98,7 @@
             lblEasyInfo.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblEasyInfo.Location = new Point(21, 62);
             lblEasyInfo.Name = "lblEasyInfo";
-            lblEasyInfo.Size = new Size(127, 19);
+            lblEasyInfo.Size = new Size(154, 23);
             lblEasyInfo.TabIndex = 1;
             lblEasyInfo.Text = "12 Karten (6 Paare)";
             // 
@@ -129,7 +131,7 @@
             lblMedium.Font = new Font("Stencil", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblMedium.Location = new Point(80, 10);
             lblMedium.Name = "lblMedium";
-            lblMedium.Size = new Size(66, 19);
+            lblMedium.Size = new Size(81, 24);
             lblMedium.TabIndex = 0;
             lblMedium.Text = "Mittel";
             // 
@@ -139,7 +141,7 @@
             lblMediumInfo.Font = new Font("Segoe UI", 10F);
             lblMediumInfo.Location = new Point(50, 60);
             lblMediumInfo.Name = "lblMediumInfo";
-            lblMediumInfo.Size = new Size(127, 19);
+            lblMediumInfo.Size = new Size(154, 23);
             lblMediumInfo.TabIndex = 1;
             lblMediumInfo.Text = "16 Karten (8 Paare)";
             // 
@@ -171,7 +173,7 @@
             lblHard.Font = new Font("Stencil", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblHard.Location = new Point(75, 10);
             lblHard.Name = "lblHard";
-            lblHard.Size = new Size(72, 19);
+            lblHard.Size = new Size(90, 24);
             lblHard.TabIndex = 0;
             lblHard.Text = "Schwer";
             // 
@@ -181,7 +183,7 @@
             lblHardInfo.Font = new Font("Segoe UI", 10F);
             lblHardInfo.Location = new Point(40, 60);
             lblHardInfo.Name = "lblHardInfo";
-            lblHardInfo.Size = new Size(135, 19);
+            lblHardInfo.Size = new Size(163, 23);
             lblHardInfo.TabIndex = 1;
             lblHardInfo.Text = "24 Karten (12 Paare)";
             // 
@@ -209,25 +211,44 @@
             pictureBox2.Image = Properties.Resources.login_background_with_logo;
             pictureBox2.Location = new Point(-2, -2);
             pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(904, 626);
+            pictureBox2.Size = new Size(904, 711);
             pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox2.TabIndex = 6;
             pictureBox2.TabStop = false;
             // 
             // btnSettings
             // 
-            btnSettings.Location = new Point(357, 12);
+            btnSettings.BackColor = Color.White;
+            btnSettings.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSettings.Image = (Image)resources.GetObject("btnSettings.Image");
+            btnSettings.ImageAlign = ContentAlignment.MiddleLeft;
+            btnSettings.Location = new Point(503, 634);
             btnSettings.Name = "btnSettings";
-            btnSettings.Size = new Size(174, 23);
+            btnSettings.Size = new Size(337, 47);
             btnSettings.TabIndex = 7;
             btnSettings.Text = "Einstellungen";
-            btnSettings.UseVisualStyleBackColor = true;
+            btnSettings.UseVisualStyleBackColor = false;
             btnSettings.Click += btnSettings_Click;
+            // 
+            // btnShowStatistics_Click
+            // 
+            btnShowStatistics_Click.BackColor = Color.White;
+            btnShowStatistics_Click.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnShowStatistics_Click.Image = (Image)resources.GetObject("btnShowStatistics_Click.Image");
+            btnShowStatistics_Click.ImageAlign = ContentAlignment.MiddleLeft;
+            btnShowStatistics_Click.Location = new Point(103, 634);
+            btnShowStatistics_Click.Name = "btnShowStatistics_Click";
+            btnShowStatistics_Click.Size = new Size(337, 47);
+            btnShowStatistics_Click.TabIndex = 8;
+            btnShowStatistics_Click.Text = "Spielstatistik anzeigen";
+            btnShowStatistics_Click.UseVisualStyleBackColor = false;
+            btnShowStatistics_Click.Click += button1_Click_1;
             // 
             // FormMainMenu
             // 
             BackColor = Color.IndianRed;
-            ClientSize = new Size(900, 624);
+            ClientSize = new Size(900, 707);
+            Controls.Add(btnShowStatistics_Click);
             Controls.Add(btnSettings);
             Controls.Add(panelHard);
             Controls.Add(panelMedium);
@@ -254,5 +275,6 @@
         private PictureBox pictureBox1;
         private PictureBox pictureBox2;
         private Button btnSettings;
+        private Button btnShowStatistics_Click;
     }
 }

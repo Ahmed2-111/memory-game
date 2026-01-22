@@ -89,5 +89,11 @@ namespace Memory_Game.Forms
             SoundManager.PlayButtonClick();
             new SettingsForm().ShowDialog();
         }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            HighscoreForm highscoreForm = new HighscoreForm();
+            highscoreForm.Show();
+        }
     }
 }

@@ -233,6 +233,16 @@ namespace Memory_Game.Properties {
         /// <summary>
         ///   Sucht eine lokalisierte Ressource vom Typ System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Einstellung__1_ {
+            get {
+                object obj = ResourceManager.GetObject("Einstellung (1)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Ressource vom Typ System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap elephant {
             get {
                 object obj = ResourceManager.GetObject("elephant", resourceCulture);
@@ -516,6 +526,16 @@ namespace Memory_Game.Properties {
         internal static System.Drawing.Bitmap star {
             get {
                 object obj = ResourceManager.GetObject("star", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Ressource vom Typ System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Statistik {
+            get {
+                object obj = ResourceManager.GetObject("Statistik", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
